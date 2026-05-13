@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Display type</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; background: var(--c-bg-dark); color: var(--c-fg-on-dark); }
+  .card { width: 700px; height: 260px; box-sizing: border-box; padding: 32px 40px;
+          display: flex; flex-direction: column; justify-content: space-between; }
+  .row { display: flex; align-items: baseline; gap: 18px; }
+  .label { font-family: var(--font-sans); font-size: 11px; letter-spacing: 1px; color: var(--c-off-white-muted); width: 100px; flex: 0 0 100px; }
+  .specimen { font-family: var(--font-sans); font-weight: 400; line-height: 1; }
+  .xxl { font-size: 56px; }
+  .xl  { font-size: 32px; }
+  .m   { font-size: 20px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="row"><div class="label">XXL · 92/100</div><div class="specimen xxl">Active partnerships</div></div>
+    <div class="row"><div class="label">XL · 56/100</div><div class="specimen xl">Let's discover how we can help you</div></div>
+    <div class="row"><div class="label">M · 24/100 · 1px</div><div class="specimen m">What we do</div></div>
+  </div>
+</body></html>

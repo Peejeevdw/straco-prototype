@@ -1,0 +1,23 @@
+{
+  "name": "straco",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "devDependencies": {
+    "@nuxt/image": "^1.8.1",
+    "@nuxtjs/tailwindcss": "^6.12.2",
+    "nuxt": "^3.14.1592",
+    "typescript": "^5.6.3",
+    "vue-tsc": "^2.1.10"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5"
+  }
+}

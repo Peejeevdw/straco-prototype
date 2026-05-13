@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Core surfaces</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; }
+  .card { width: 700px; height: 220px; box-sizing: border-box; padding: 18px;
+          font-family: var(--font-sans); display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+          background: #fff; }
+  .swatch { display: flex; flex-direction: column; justify-content: flex-end;
+            border: 1px solid #eaeaea; padding: 12px; height: 100%; min-height: 0; }
+  .swatch .name { font-size: 13px; color: #111; line-height: 1; }
+  .swatch .hex  { font-size: 12px; color: rgba(0,0,0,0.45); margin-top: 6px; letter-spacing: 0.02em; font-family: var(--font-mono); }
+  .s-black     { background: var(--c-black);     color: var(--c-off-white); border-color: transparent; }
+  .s-black .name, .s-black .hex { color: var(--c-off-white); }
+  .s-offwhite  { background: var(--c-off-white); }
+  .s-white     { background: #fff; }
+  .s-fgtxt     { background: #fff; }
+  .s-fgtxt .name { color: var(--c-black); font-size: 13px; }
+  .s-fgtxt .hex  { color: var(--c-black-muted); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="swatch s-black"><div class="name">Black</div><div class="hex">#000000</div></div>
+    <div class="swatch s-offwhite"><div class="name">Off white</div><div class="hex">#EDE8E2</div></div>
+    <div class="swatch s-white" style="border-color:#e3e3e3"><div class="name">White</div><div class="hex">#FFFFFF</div></div>
+    <div class="swatch s-offwhite" style="opacity:.55"><div class="name">Off white muted</div><div class="hex">#EDE8E2 · 40%</div></div>
+  </div>
+</body></html>

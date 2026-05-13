@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Accent pills</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; }
+  .card { width: 700px; height: 230px; box-sizing: border-box; padding: 24px;
+          font-family: var(--font-sans); background: var(--c-off-white);
+          display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: center; }
+  .col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .swatch { width: 100%; height: 88px; }
+  .meta { font-size: 12px; line-height: 1.3; }
+  .meta .name { color: var(--c-black); margin-bottom: 2px; }
+  .meta .hex  { color: var(--c-black-muted); font-family: var(--font-mono); }
+  .meta .use  { color: var(--c-black-muted); }
+  .s-green    { background: var(--c-accent-green); }
+  .s-purple   { background: var(--c-accent-purple); }
+  .s-brown    { background: var(--c-accent-brown); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="col">
+      <div class="swatch s-green"></div>
+      <span class="straco-pill straco-pill--private-equity">private equity</span>
+      <div class="meta"><div class="name">Green</div><div class="hex">#29360C</div></div>
+    </div>
+    <div class="col">
+      <div class="swatch s-purple"></div>
+      <span class="straco-pill straco-pill--real-estate">Real estate</span>
+      <div class="meta"><div class="name">Purple</div><div class="hex">#4F182E</div></div>
+    </div>
+    <div class="col">
+      <div class="swatch s-brown"></div>
+      <span class="straco-pill straco-pill--investments">INVESTMENTS</span>
+      <div class="meta"><div class="name">Brown</div><div class="hex">#4B1C00</div></div>
+    </div>
+  </div>
+</body></html>

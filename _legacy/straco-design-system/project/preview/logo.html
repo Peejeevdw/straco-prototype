@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Logo</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  .card { width: 700px; height: 200px; display: grid; grid-template-columns: 1fr 1fr; box-sizing: border-box; }
+  .pane { display: flex; align-items: center; justify-content: center; }
+  .pane.dark  { background: var(--c-bg-dark); }
+  .pane.light { background: var(--c-bg-light); }
+  .pane img { width: 220px; height: auto; display: block; }
+  .pane.dark  img { filter: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="pane dark"><img src="../assets/logo/straco-logo.svg" alt="Straco wordmark on black"/></div>
+    <div class="pane light"><img src="../assets/logo/straco-logo-black.svg" alt="Straco wordmark on off-white"/></div>
+  </div>
+</body></html>

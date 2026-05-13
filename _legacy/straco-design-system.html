@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Straco — Design System</title>
+  <link rel="stylesheet" href="straco-design-system/project/colors_and_type.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--c-bg-dark); color: var(--c-fg-on-dark); }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    code { font-family: var(--font-mono); font-size: 13px; }
+
+    /* ── Page rhythm ──────────────────────────────────────────────────── */
+    section {
+      padding: 160px 94px 120px;
+    }
+    section.surface-dark  { background: var(--c-bg-dark);  color: var(--c-fg-on-dark); }
+    section.surface-light { background: var(--c-bg-light); color: var(--c-fg-on-light); }
+
+    .section__head {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 72px;
+    }
+    .section__head .eyebrow {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      line-height: var(--lh-comfy);
+      flex: 0 0 auto;
+    }
+    .section__head .line {
+      flex: 1 1 0;
+      height: 1px;
+      background: var(--c-stroke-dark);
+    }
+    .surface-light .section__head .line { background: var(--c-stroke-light); }
+    .section__head .index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      opacity: 0.4;
+      flex: 0 0 auto;
+    }
+
+    .section__title {
+      font-size: var(--type-xl-desktop);
+      line-height: var(--lh-tight);
+      font-weight: var(--weight-regular);
+      text-transform: uppercase;
+      margin: 0 0 24px;
+      max-width: 22ch;
+    }
+    .section__lede {
+      font-size: var(--type-l-desktop);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      max-width: 720px;
+      margin: 0 0 72px;
+    }
+    .surface-light .section__lede { color: var(--c-fg-muted-light); }
+
+    .subhead {
+      font-size: var(--type-l-desktop);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      margin: 0 0 32px;
+    }
+
+    .hairline-top {
+      border-top: 1px solid var(--c-stroke-dark);
+      padding-top: 32px;
+    }
+    .surface-light .hairline-top { border-top-color: var(--c-stroke-light); }
+
+    /* ── Plus glyph ───────────────────────────────────────────────────── */
+    .plus { position: relative; width: 9px; height: 9px; flex: 0 0 9px; display: inline-block; }
+    .plus::before,
+    .plus::after { content: ""; position: absolute; background: currentColor; }
+    .plus::before { left: 4px; top: 0; width: 1px; height: 9px; }
+    .plus::after  { left: 0; top: 4px; width: 9px; height: 1px; }
+
+    .plus-lg { position: relative; width: 11px; height: 11px; flex: 0 0 11px; display: inline-block; }
+    .plus-lg::before,
+    .plus-lg::after { content: ""; position: absolute; background: currentColor; }
+    .plus-lg::before { left: 5px; top: 0; width: 1px; height: 11px; }
+    .plus-lg::after  { left: 0; top: 5px; width: 11px; height: 1px; }
+
+    /* ── Slide-swap button (copied from preview/buttons.html) ─────────── */
+    .ss-btn {
+      --ease-expo: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-tap:  cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      height: 40px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius-button);
+      cursor: pointer;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      font-size: var(--type-button-desktop);
+      line-height: var(--lh-comfy);
+      transition: transform .15s var(--ease-tap);
+    }
+    .ss-btn:active { transform: scale(0.955); }
+    .ss-btn--white   { background: var(--c-off-white); color: var(--c-black); }
+    .ss-btn--black   { background: var(--c-black);     color: var(--c-off-white); }
+    .ss-btn--outline { background: var(--c-off-white); color: var(--c-black); border: 1px solid var(--c-black); }
+    .ss-btn .plus {
+      transition: transform .5s var(--ease-expo) 0s, opacity .15s ease-out;
+    }
+    .ss-btn .plus--in {
+      position: absolute; left: 16px;
+      transform: translateX(-24px); opacity: 0;
+    }
+    .ss-btn .label {
+      position: relative;
+      white-space: nowrap;
+      transition: transform .5s var(--ease-expo) 0s;
+    }
+    .ss-btn:hover .plus--in   { transform: translateX(0);    opacity: 1; transition-delay: .075s; }
+    .ss-btn:hover .label      { transform: translateX(20px);             transition-delay: .075s; }
+    .ss-btn:hover .plus--out  { transform: translateX(24px); opacity: 0; transition-delay: .05s, .075s; }
+
+    /* ── Pill ─────────────────────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-size: var(--type-s-desktop);
+      line-height: var(--lh-comfy);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      color: var(--c-off-white);
+    }
+    .pill--private-equity { background: var(--c-accent-green); }
+    .pill--real-estate    { background: var(--c-accent-purple); }
+    .pill--investments    { background: var(--c-accent-brown); }
+
+    /* ── Site header ──────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--c-bg-dark);
+      display: flex;
+      align-items: center;
+      gap: 62px;
+      padding: 72px 94px;
+    }
+    .site-header .logo { height: 48px; width: auto; flex: 0 0 auto; }
+    .site-header .divider { flex: 1 1 0; height: 1px; background: var(--c-stroke-dark); }
+    .site-header .tag {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      color: var(--c-fg-muted-dark);
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 200px 94px 160px;
+      background: var(--c-bg-dark);
+      color: var(--c-fg-on-dark);
+    }
+    .hero__eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .hero__eyebrow {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      line-height: var(--lh-comfy);
+    }
+    .hero__eyebrow-row .line { flex: 1 1 0; height: 1px; background: var(--c-stroke-dark); }
+    .hero__title {
+      font-size: var(--type-xxl-desktop);
+      line-height: var(--lh-tight);
+      font-weight: var(--weight-regular);
+      text-transform: uppercase;
+      margin: 0 0 28px;
+      max-width: 16ch;
+    }
+    .hero__lede {
+      font-size: var(--type-l-desktop);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      max-width: 720px;
+      margin: 0;
+    }
+    .hero__meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 64px;
+      margin-top: 100px;
+      padding-top: 48px;
+      border-top: 1px solid var(--c-stroke-dark);
+    }
+    .hero__meta .label {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      color: var(--c-fg-muted-dark);
+      margin-bottom: 12px;
+    }
+    .hero__meta .value {
+      font-size: var(--type-l-desktop);
+      line-height: var(--lh-tight);
+    }
+
+    /* ── Color section ────────────────────────────────────────────────── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .swatch {
+      aspect-ratio: 1 / 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid transparent;
+    }
+    .swatch .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .swatch .name {
+      font-size: var(--type-s-desktop);
+      line-height: var(--lh-comfy);
+    }
+    .swatch .hex {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      opacity: 0.55;
+    }
+    .swatch .role {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    .swatch--black     { background: var(--c-black);     color: var(--c-off-white); }
+    .swatch--offwhite  { background: var(--c-off-white); color: var(--c-black); }
+    .swatch--white     { background: #ffffff; color: var(--c-black); border-color: rgba(0,0,0,0.08); }
+    .swatch--bordered  { border-color: var(--c-stroke-dark); }
+    .surface-light .swatch--bordered { border-color: var(--c-stroke-light); }
+
+    .swatch--accent { color: var(--c-off-white); }
+    .swatch--green  { background: var(--c-accent-green); }
+    .swatch--purple { background: var(--c-accent-purple); }
+    .swatch--brown  { background: var(--c-accent-brown); }
+
+    .swatch--muted-dark {
+      background: var(--c-black);
+      color: var(--c-off-white-muted);
+    }
+    .swatch--muted-light {
+      background: var(--c-off-white);
+      color: var(--c-black-muted);
+    }
+
+    /* Opacity stacks for the muted/divider explanation */
+    .opacity-stack {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .opacity-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--c-stroke-dark);
+    }
+    .surface-light .opacity-card { border-color: var(--c-stroke-light); }
+    .opacity-card .swatch-fill {
+      height: 80px;
+    }
+    .opacity-card .swatch-fill.fg-40 { background: var(--c-off-white-muted); }
+    .opacity-card .swatch-fill.fg-20 { background: var(--c-off-white-faint); }
+    .opacity-card .swatch-fill.fg-08 { background: var(--c-off-white-subtle); }
+    .opacity-card .swatch-fill.fg-05 { background: var(--c-off-white-trace); }
+    .surface-light .swatch-fill.fg-40 { background: var(--c-black-muted); }
+    .surface-light .swatch-fill.fg-20 { background: var(--c-black-faint); }
+    .surface-light .swatch-fill.fg-08 { background: rgba(0,0,0,0.08); }
+    .surface-light .swatch-fill.fg-05 { background: var(--c-black-trace); }
+
+    /* ── Typography section ───────────────────────────────────────────── */
+    .type-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 48px;
+      align-items: baseline;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--c-stroke-light);
+    }
+    .type-row .spec {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--c-fg-muted-light);
+    }
+    .type-row .spec strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      color: var(--c-fg-on-light);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .type-sample { color: var(--c-fg-on-light); }
+    .t-xxl  { font-size: var(--type-xxl-desktop);    line-height: var(--lh-tight);  text-transform: uppercase; }
+    .t-xl   { font-size: var(--type-xl-desktop);     line-height: var(--lh-tight);  text-transform: uppercase; }
+    .t-m-title { font-size: var(--type-l-desktop);  line-height: var(--lh-tight);  letter-spacing: var(--tracking-1); text-transform: uppercase; }
+    .t-intro   { font-size: var(--type-l-desktop);  line-height: var(--lh-comfy); }
+    .t-body    { font-size: var(--type-m-desktop);  line-height: var(--lh-comfy); }
+    .t-details { font-size: var(--type-s-desktop);  line-height: var(--lh-comfy); }
+    .t-label   { font-size: var(--type-s-desktop);  line-height: var(--lh-comfy); letter-spacing: var(--tracking-1); }
+    .t-button  { font-size: var(--type-button-desktop); line-height: var(--lh-comfy); }
+    .t-number  { font-family: var(--font-sans); font-weight: var(--weight-light); font-size: var(--type-number-desktop); line-height: var(--lh-tight); }
+    .t-quote   { font-family: var(--font-serif-display); font-weight: 400; font-size: var(--type-quote-desktop); line-height: var(--lh-snug); letter-spacing: var(--tracking-1); }
+
+    /* ── Spacing section ──────────────────────────────────────────────── */
+    .spacing-stack { display: flex; flex-direction: column; gap: 32px; }
+    .spacing-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 120px;
+      gap: 32px;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--c-stroke-dark);
+    }
+    .spacing-row .token {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--c-fg-muted-dark);
+    }
+    .spacing-row .token strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      color: var(--c-fg-on-dark);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .spacing-row .bar {
+      height: 16px;
+      background: var(--c-off-white);
+      max-width: 100%;
+    }
+    .spacing-row .size {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+      color: var(--c-fg-muted-dark);
+    }
+
+    /* ── Radii section ────────────────────────────────────────────────── */
+    .radii-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .radii-card {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .radii-shape {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--c-off-white);
+      border: 1px solid var(--c-black);
+      max-width: 240px;
+    }
+    .radii-card.r-0 .radii-shape    { border-radius: 0; }
+    .radii-card.r-4 .radii-shape    { border-radius: 4px; }
+    .radii-card.r-24 .radii-shape   { border-radius: 24px; }
+    .radii-card.r-1000 .radii-shape { border-radius: 1000px; }
+    .radii-card .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .radii-card .meta strong {
+      font-weight: 400;
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      font-size: var(--type-s-desktop);
+    }
+    .radii-card .meta span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--c-fg-muted-light);
+    }
+
+    /* ── Iconography section ──────────────────────────────────────────── */
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .icon-card {
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid var(--c-stroke-dark);
+      background: var(--c-black);
+      color: var(--c-fg-on-dark);
+    }
+    .icon-display {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-display img { width: 24px; height: 24px; filter: invert(1); }
+    .icon-card .meta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .icon-card .meta strong {
+      font-weight: 400;
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      font-size: var(--type-s-desktop);
+    }
+    .icon-card .meta span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--c-fg-muted-dark);
+    }
+    .icon-card.plus-display .icon-display .plus { transform: scale(3); }
+    .icon-card.plus-lg-display .icon-display .plus-lg { transform: scale(3); }
+
+    /* ── Components section ───────────────────────────────────────────── */
+    .components-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .component-block {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      border: 1px solid var(--c-stroke-light);
+    }
+    .component-block .label {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      color: var(--c-fg-muted-light);
+    }
+    .component-block.on-dark {
+      background: var(--c-black);
+      color: var(--c-fg-on-dark);
+      border-color: var(--c-stroke-dark);
+    }
+    .component-block.on-dark .label { color: var(--c-fg-muted-dark); }
+    .component-block .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* Nav item demo */
+    .nav-demo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      padding-bottom: 4px;
+      font-size: var(--type-s-desktop);
+    }
+    .nav-demo .plus { transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+    .nav-demo::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: currentColor;
+      transition: width 400ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .nav-demo:hover::after { width: 100%; }
+    .nav-demo:hover .plus { transform: rotate(45deg); }
+
+    /* Form field demo */
+    .form-demo { display: flex; flex-direction: column; gap: 32px; max-width: 360px; }
+    .form-demo .field { display: flex; flex-direction: column; gap: 12px; }
+    .form-demo .field label {
+      font-size: var(--type-s-desktop);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+    }
+    .form-demo .field input {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--c-off-white);
+      padding: 0 0 6px;
+      font: inherit;
+      font-size: var(--type-s-desktop);
+      color: var(--c-fg-on-dark);
+      outline: none;
+    }
+
+    /* ── Glass overlay demo ───────────────────────────────────────────── */
+    .glass-demo__stage {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: var(--radius-button);
+      overflow: hidden;
+    }
+    .glass-demo__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .testimonial-card {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      width: clamp(260px, 60%, 420px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-button);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: var(--c-off-white);
+    }
+    .testimonial-quote {
+      font-family: var(--font-serif-display);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    .testimonial-author {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .testimonial-author .dot {
+      width: 2px; height: 2px;
+      background: var(--c-off-white);
+      border-radius: 50%;
+      flex: 0 0 2px;
+    }
+    .testimonial-author .function { color: rgba(255, 255, 255, 0.4); }
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .testimonial-footer .line {
+      flex: 1 1 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .testimonial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 12px;
+      color: var(--c-off-white);
+    }
+
+    /* ── Logo section ─────────────────────────────────────────────────── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .logo-card {
+      padding: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+    .logo-card img { height: 64px; width: auto; }
+    .logo-card.dark  { background: var(--c-black); }
+    .logo-card.light { background: var(--c-off-white); border: 1px solid var(--c-stroke-light); }
+    .logo-card + .caption {
+      padding-top: 16px;
+    }
+    .logo-row { display: flex; flex-direction: column; gap: 16px; }
+    .logo-row .caption {
+      font-size: var(--type-s-desktop);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      color: var(--c-fg-muted-light);
+    }
+    .surface-dark .logo-row .caption { color: var(--c-fg-muted-dark); }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--c-bg-dark);
+      color: var(--c-fg-on-dark);
+      padding: 64px 94px;
+      display: flex;
+      align-items: center;
+      gap: 62px;
+    }
+    .site-footer .logo { height: 32px; width: auto; }
+    .site-footer .divider { flex: 1 1 0; height: 1px; background: var(--c-fg-muted-dark); }
+    .site-footer .meta {
+      font-size: var(--type-s-desktop);
+      color: var(--c-fg-muted-dark);
+    }
+
+    /* ── Mobile ───────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      section { padding: 96px 24px 80px; }
+      .site-header { padding: 24px; gap: 24px; flex-wrap: wrap; }
+      .hero { padding: 120px 24px 96px; }
+      .hero__title { font-size: var(--type-xxl-mobile); }
+      .hero__lede { font-size: var(--type-m-mobile); }
+      .hero__meta { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .section__title { font-size: var(--type-xl-mobile); }
+      .section__lede { font-size: var(--type-m-mobile); }
+      .swatch-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .opacity-stack { grid-template-columns: 1fr; gap: 16px; }
+      .type-row { grid-template-columns: 1fr; gap: 16px; }
+      .t-xxl { font-size: var(--type-xxl-mobile); }
+      .t-xl { font-size: var(--type-xl-mobile); }
+      .t-m-title, .t-intro { font-size: var(--type-l-mobile); }
+      .t-number { font-size: var(--type-number-mobile); }
+      .spacing-row { grid-template-columns: 1fr; gap: 8px; }
+      .spacing-row .size { text-align: left; }
+      .radii-grid { grid-template-columns: 1fr 1fr; }
+      .icons-grid { grid-template-columns: 1fr 1fr; }
+      .components-grid { grid-template-columns: 1fr; gap: 24px; }
+      .component-block { padding: 24px; }
+      .logo-grid { grid-template-columns: 1fr; }
+      .logo-card { padding: 48px; min-height: 160px; }
+      .site-footer { padding: 32px 24px; flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ───── Header ───── -->
+  <header class="site-header">
+    <a href="#" aria-label="Straco home">
+      <img class="logo" src="straco-design-system/project/assets/logo/straco-logo.svg" alt="Straco" />
+    </a>
+    <span class="divider" aria-hidden="true"></span>
+    <span class="tag">Design system</span>
+  </header>
+
+  <!-- ───── Hero ───── -->
+  <section class="hero">
+    <div class="hero__eyebrow-row">
+      <span class="hero__eyebrow">v1.0 — May 2026</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h1 class="hero__title">The Straco design system</h1>
+    <p class="hero__lede">
+      A two-color, Helvetica-driven system for Straco&rsquo;s marketing
+      surfaces. Restrained, monochrome, generous in whitespace. Three accent
+      pills name the verticals; everything else lives in black and off-white.
+    </p>
+
+    <div class="hero__meta">
+      <div>
+        <div class="label">Colors</div>
+        <div class="value">2 core, 3 accent</div>
+      </div>
+      <div>
+        <div class="label">Typography</div>
+        <div class="value">Helvetica, 8 styles</div>
+      </div>
+      <div>
+        <div class="label">Radii</div>
+        <div class="value">0 / 4 / 24 / 1000</div>
+      </div>
+      <div>
+        <div class="label">Shadows</div>
+        <div class="value">None</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Colors ───── -->
+  <section class="surface-dark">
+    <div class="section__head">
+      <span class="index">01</span>
+      <span class="eyebrow">Foundations</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Color</h2>
+    <p class="section__lede">
+      Two surfaces carry the entire brand: black and a warm off-white. Three
+      accents exist only on category pills — never on buttons, never on cards,
+      never on borders.
+    </p>
+
+    <h3 class="subhead">Core surfaces</h3>
+    <div class="swatch-grid">
+      <div class="swatch swatch--black">
+        <div class="role">Surface · text on light</div>
+        <div class="meta">
+          <div class="name">Black</div>
+          <div class="hex">#000000</div>
+        </div>
+      </div>
+      <div class="swatch swatch--offwhite">
+        <div class="role">Surface · text on dark</div>
+        <div class="meta">
+          <div class="name">Off-white</div>
+          <div class="hex">#EDE8E2</div>
+        </div>
+      </div>
+      <div class="swatch swatch--white swatch--bordered">
+        <div class="role">UI chrome only</div>
+        <div class="meta">
+          <div class="name">White</div>
+          <div class="hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="swatch swatch--bordered" style="background: var(--c-black); color: var(--c-off-white);">
+        <div class="role">Frame · grid · gutter</div>
+        <div class="meta">
+          <div class="name">Black on off-white</div>
+          <div class="hex">Pair — never on its own</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead" style="margin-top: 96px;">Muted &amp; dividers</h3>
+    <div class="opacity-stack">
+      <div class="opacity-card">
+        <div class="swatch-fill fg-40"></div>
+        <div>
+          <strong style="font-weight: 400; letter-spacing: 1px; text-transform: uppercase;">Muted · 50%</strong>
+          <div class="hex" style="font-family: var(--font-mono); font-size: 13px; color: var(--c-fg-muted-dark); margin-top: 4px;">
+            rgba(237,232,226,0.5)
+          </div>
+          <p class="t-details" style="color: var(--c-fg-muted-dark); margin: 12px 0 0; max-width: 28ch;">
+            Body copy, secondary text, form labels.
+          </p>
+        </div>
+      </div>
+      <div class="opacity-card">
+        <div class="swatch-fill fg-20"></div>
+        <div>
+          <strong style="font-weight: 400; letter-spacing: 1px; text-transform: uppercase;">Stroke · 20%</strong>
+          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--c-fg-muted-dark); margin-top: 4px;">
+            rgba(237,232,226,0.2)
+          </div>
+          <p class="t-details" style="color: var(--c-fg-muted-dark); margin: 12px 0 0; max-width: 28ch;">
+            Hairline dividers between sections.
+          </p>
+        </div>
+      </div>
+      <div class="opacity-card">
+        <div class="swatch-fill fg-08"></div>
+        <div>
+          <strong style="font-weight: 400; letter-spacing: 1px; text-transform: uppercase;">Subtle · 8%</strong>
+          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--c-fg-muted-dark); margin-top: 4px;">
+            rgba(237,232,226,0.08)
+          </div>
+          <p class="t-details" style="color: var(--c-fg-muted-dark); margin: 12px 0 0; max-width: 28ch;">
+            Card surfaces on dark — quietly lifted from black.
+          </p>
+        </div>
+      </div>
+      <div class="opacity-card">
+        <div class="swatch-fill fg-05"></div>
+        <div>
+          <strong style="font-weight: 400; letter-spacing: 1px; text-transform: uppercase;">Trace · 5%</strong>
+          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--c-fg-muted-dark); margin-top: 4px;">
+            rgba(237,232,226,0.05)
+          </div>
+          <p class="t-details" style="color: var(--c-fg-muted-dark); margin: 12px 0 0; max-width: 28ch;">
+            Reserve — hover wash, subtle band.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead" style="margin-top: 96px;">Accents (pills only)</h3>
+    <div class="swatch-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="swatch swatch--accent swatch--green">
+        <div class="role">Pill · Private equity</div>
+        <div class="meta">
+          <div class="name">Forest green</div>
+          <div class="hex">#29360C</div>
+        </div>
+      </div>
+      <div class="swatch swatch--accent swatch--purple">
+        <div class="role">Pill · Real estate</div>
+        <div class="meta">
+          <div class="name">Deep mulberry</div>
+          <div class="hex">#4F182E</div>
+        </div>
+      </div>
+      <div class="swatch swatch--accent swatch--brown">
+        <div class="role">Pill · Investments</div>
+        <div class="meta">
+          <div class="name">Deep umber</div>
+          <div class="hex">#4B1C00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Typography ───── -->
+  <section class="surface-light">
+    <div class="section__head">
+      <span class="index">02</span>
+      <span class="eyebrow">Foundations</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Typography</h2>
+    <p class="section__lede">
+      Helvetica, eight styles. EB Garamond appears once on the Cover &mdash;
+      nowhere else. Display titles are uppercase; eyebrows are sentence case
+      with letter-spacing.
+    </p>
+
+    <div class="type-stack">
+      <div class="type-row">
+        <div class="spec">
+          <strong>XXL title</strong>
+          92 / 48px<br />
+          Regular &middot; 100%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample t-xxl">Long-term growth</div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>XL title</strong>
+          56 / 28px<br />
+          Regular &middot; 100%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample t-xl">A privately owned family office.</div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>M title</strong>
+          24 / 20px<br />
+          Regular &middot; 100%<br />
+          Tracking 1px
+        </div>
+        <div class="type-sample t-m-title">What we do</div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Intro</strong>
+          24 / 18px<br />
+          Regular &middot; 150%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample t-intro">
+          Straco partners with ambitious founders and management to support
+          sustainable value creation and long-term growth in European businesses.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Body</strong>
+          18 / 18px<br />
+          Regular &middot; 150%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample t-body">
+          We combine strategic insight with operational engagement to accelerate
+          development and deliver durable outcomes.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Details</strong>
+          16 / 14px<br />
+          Regular &middot; 150%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample t-details">
+          Rijvisschestraat 122, B 9052 Ghent, Belgium.
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Label</strong>
+          16 / 14px<br />
+          Regular &middot; 150%<br />
+          Tracking 1px
+        </div>
+        <div class="type-sample t-label">First name</div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Big number</strong>
+          64 / 48px<br />
+          Light &middot; 100%<br />
+          Tracking 0
+        </div>
+        <div class="type-sample">
+          <span style="display: inline-flex; align-items: center; gap: 20px;">
+            <span class="plus-lg" aria-hidden="true"></span>
+            <span class="t-number">300.000</span>
+          </span>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="spec">
+          <strong>Quote / Testimonial</strong>
+          32 / 20px<br />
+          EB Garamond &middot; 110%<br />
+          Tracking 1px
+        </div>
+        <div class="type-sample t-quote">
+          &ldquo;Active partnerships for long-term growth.&rdquo;
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Spacing ───── -->
+  <section class="surface-dark">
+    <div class="section__head">
+      <span class="index">03</span>
+      <span class="eyebrow">Foundations</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Spacing</h2>
+    <p class="section__lede">
+      The signature is in the gaps. <code>--space-super</code> at 330px sits
+      hero copy a half-screen from the top &mdash; that&rsquo;s what gives the
+      brand its slow, expensive feel.
+    </p>
+
+    <div class="spacing-stack">
+      <div class="spacing-row">
+        <div class="token"><strong>xs</strong>Hairline gaps, inline elements</div>
+        <div><span class="bar" style="width: 4px;"></span></div>
+        <div class="size">4px</div>
+      </div>
+      <div class="spacing-row">
+        <div class="token"><strong>s</strong>Tight stacks, button padding</div>
+        <div><span class="bar" style="width: 8px;"></span></div>
+        <div class="size">8px</div>
+      </div>
+      <div class="spacing-row">
+        <div class="token"><strong>m</strong>Section internal gutter</div>
+        <div><span class="bar" style="width: 24px;"></span></div>
+        <div class="size">24px</div>
+      </div>
+      <div class="spacing-row">
+        <div class="token"><strong>outer</strong>Desktop page horizontal padding</div>
+        <div><span class="bar" style="width: 94px;"></span></div>
+        <div class="size">94px</div>
+      </div>
+      <div class="spacing-row">
+        <div class="token"><strong>l</strong>Large vertical gap between sections</div>
+        <div><span class="bar" style="width: 120px;"></span></div>
+        <div class="size">120px</div>
+      </div>
+      <div class="spacing-row">
+        <div class="token"><strong>super</strong>Hero top-padding &mdash; the signature</div>
+        <div><span class="bar" style="width: 330px; max-width: 100%;"></span></div>
+        <div class="size">330px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Radii ───── -->
+  <section class="surface-light">
+    <div class="section__head">
+      <span class="index">04</span>
+      <span class="eyebrow">Foundations</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Border radii</h2>
+    <p class="section__lede">
+      Four values. Most surfaces are square. Buttons get a tight 4px; category
+      pills get 24px; the Cover&rsquo;s &ldquo;Intern&rdquo; badge is a pure
+      capsule.
+    </p>
+
+    <div class="radii-grid">
+      <div class="radii-card r-0">
+        <div class="radii-shape"></div>
+        <div class="meta">
+          <strong>None</strong>
+          <span>0px &middot; cards, images, panels</span>
+        </div>
+      </div>
+      <div class="radii-card r-4">
+        <div class="radii-shape"></div>
+        <div class="meta">
+          <strong>Button</strong>
+          <span>4px &middot; CTAs, form chips</span>
+        </div>
+      </div>
+      <div class="radii-card r-24">
+        <div class="radii-shape"></div>
+        <div class="meta">
+          <strong>Pill</strong>
+          <span>24px &middot; category labels</span>
+        </div>
+      </div>
+      <div class="radii-card r-1000">
+        <div class="radii-shape"></div>
+        <div class="meta">
+          <strong>Capsule</strong>
+          <span>1000px &middot; Intern badge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Iconography ───── -->
+  <section class="surface-dark">
+    <div class="section__head">
+      <span class="index">05</span>
+      <span class="eyebrow">Foundations</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Iconography</h2>
+    <p class="section__lede">
+      Deliberately icon-poor. Two plus-glyphs and one map pin carry the entire
+      brand. When you need a new icon, draw a single hairline stroke at 9&times;9
+      or 20&times;20 &mdash; or borrow a Lucide outline at <code>stroke-width: 1.25</code>.
+    </p>
+
+    <div class="icons-grid">
+      <div class="icon-card plus-display">
+        <div class="icon-display">
+          <span class="plus" aria-hidden="true"></span>
+        </div>
+        <div class="meta">
+          <strong>Plus &middot; small</strong>
+          <span>9 &times; 9 &middot; on every CTA</span>
+        </div>
+      </div>
+      <div class="icon-card plus-lg-display">
+        <div class="icon-display">
+          <span class="plus-lg" aria-hidden="true"></span>
+        </div>
+        <div class="meta">
+          <strong>Plus &middot; large</strong>
+          <span>11 &times; 11 &middot; on big numbers</span>
+        </div>
+      </div>
+      <div class="icon-card">
+        <div class="icon-display">
+          <img src="straco-design-system/project/assets/icons/explore.svg" alt="" />
+        </div>
+        <div class="meta">
+          <strong>Explore</strong>
+          <span>20 &times; 20 &middot; next to addresses</span>
+        </div>
+      </div>
+      <div class="icon-card">
+        <div class="icon-display">
+          <img src="straco-design-system/project/assets/icons/arrow-ne.svg" alt="" />
+        </div>
+        <div class="meta">
+          <strong>Arrow NE</strong>
+          <span>Used sparingly &middot; outbound links</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Components ───── -->
+  <section class="surface-light">
+    <div class="section__head">
+      <span class="index">06</span>
+      <span class="eyebrow">Components</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Components</h2>
+    <p class="section__lede">
+      Hover any button to see the slide-swap &mdash; the brand&rsquo;s
+      interaction signature. Hover a nav item to see the rotate-plus and the
+      underline crawl in.
+    </p>
+
+    <div class="components-grid">
+      <!-- Buttons on dark -->
+      <div class="component-block on-dark">
+        <span class="label">Buttons &middot; on dark</span>
+        <div class="row">
+          <button class="ss-btn ss-btn--white">
+            <span class="plus plus--in" aria-hidden="true"></span>
+            <span class="label">Get in touch</span>
+            <span class="plus plus--out" aria-hidden="true"></span>
+          </button>
+        </div>
+        <span class="label">Nav items</span>
+        <div class="row">
+          <a class="nav-demo" href="#"><span>Private Equity</span><span class="plus" aria-hidden="true"></span></a>
+          <a class="nav-demo" href="#"><span>Investments</span><span class="plus" aria-hidden="true"></span></a>
+        </div>
+      </div>
+
+      <!-- Buttons on light -->
+      <div class="component-block">
+        <span class="label">Buttons &middot; on light</span>
+        <div class="row">
+          <button class="ss-btn ss-btn--black">
+            <span class="plus plus--in" aria-hidden="true"></span>
+            <span class="label">Submit</span>
+            <span class="plus plus--out" aria-hidden="true"></span>
+          </button>
+          <button class="ss-btn ss-btn--outline">
+            <span class="plus plus--in" aria-hidden="true"></span>
+            <span class="label">About Straco</span>
+            <span class="plus plus--out" aria-hidden="true"></span>
+          </button>
+        </div>
+        <span class="label">Pills</span>
+        <div class="row">
+          <span class="pill pill--private-equity">Private equity</span>
+          <span class="pill pill--real-estate">Real estate</span>
+          <span class="pill pill--investments">Investments</span>
+        </div>
+      </div>
+
+      <!-- Form fields on dark -->
+      <div class="component-block on-dark" style="grid-column: span 2;">
+        <span class="label">Form fields &middot; bottom-bordered, no boxes</span>
+        <div class="row" style="gap: 64px; align-items: flex-start;">
+          <form class="form-demo" onsubmit="event.preventDefault();" style="flex: 1;">
+            <div class="field">
+              <label for="ds-first">First name</label>
+              <input id="ds-first" type="text" />
+            </div>
+            <div class="field">
+              <label for="ds-email">E-mailadres</label>
+              <input id="ds-email" type="email" placeholder="you@straco.eu" />
+            </div>
+          </form>
+          <form class="form-demo" onsubmit="event.preventDefault();" style="flex: 1;">
+            <div class="field">
+              <label for="ds-last">Last name</label>
+              <input id="ds-last" type="text" />
+            </div>
+            <div class="field">
+              <label for="ds-msg">Your message</label>
+              <input id="ds-msg" type="text" />
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Glass overlay (testimonial card on photography) -->
+      <div class="component-block on-dark" style="grid-column: span 2;">
+        <span class="label">Glass overlay &middot; testimonial card on photography</span>
+        <div class="glass-demo__stage">
+          <img class="glass-demo__bg" src="https://picsum.photos/seed/straco-glass/1600/800" alt="" />
+          <article class="testimonial-card">
+            <div>
+              <p class="testimonial-quote">&ldquo;Active partnerships for long-term growth.&rdquo;</p>
+              <div class="testimonial-author">
+                <span>First name Last name</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="function">Function</span>
+              </div>
+            </div>
+            <div class="testimonial-footer">
+              <span class="line" aria-hidden="true"></span>
+              <a class="testimonial-link" href="#">
+                <span>Link to page</span>
+                <span class="plus" aria-hidden="true"></span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="t-details" style="color: var(--c-fg-muted-dark); margin: 0; max-width: 72ch;">
+          <code style="font-family: var(--font-mono);">backdrop-filter: blur(16px)</code> on
+          <code style="font-family: var(--font-mono);">rgba(0,0,0,0.2)</code>. The only blur in the system &mdash; reserved for caption overlays on team / portrait imagery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Logo ───── -->
+  <section class="surface-dark">
+    <div class="section__head">
+      <span class="index">07</span>
+      <span class="eyebrow">Brand</span>
+      <span class="line" aria-hidden="true"></span>
+    </div>
+    <h2 class="section__title">Logo</h2>
+    <p class="section__lede">
+      Wordmark with an orbital monogram. Off-white on black is the primary;
+      black on off-white is the secondary. Never on white, never on accent
+      colors, never on photographs without a flat overlay.
+    </p>
+
+    <div class="logo-grid">
+      <div class="logo-row">
+        <div class="logo-card dark">
+          <img src="straco-design-system/project/assets/logo/straco-logo.svg" alt="Straco wordmark on dark" />
+        </div>
+        <span class="caption">Off-white &middot; on dark</span>
+      </div>
+      <div class="logo-row">
+        <div class="logo-card light">
+          <img src="straco-design-system/project/assets/logo/straco-logo-black.svg" alt="Straco wordmark on light" />
+        </div>
+        <span class="caption">Black &middot; on light</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Footer ───── -->
+  <footer class="site-footer">
+    <img class="logo" src="straco-design-system/project/assets/logo/straco-logo.svg" alt="Straco" />
+    <span class="divider" aria-hidden="true"></span>
+    <span class="meta">Design system &middot; v1.0 &middot; May 2026</span>
+  </footer>
+
+</body>
+</html>

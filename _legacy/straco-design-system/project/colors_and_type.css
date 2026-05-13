@@ -1,0 +1,289 @@
+/* =========================================================================
+   STRACO DESIGN SYSTEM — colors_and_type.css
+   Source of truth: Figma "Straco UI design (Test Claude design).fig"
+   Reference tables: /Styleguide/Tokens, /Styleguide/Typography
+   ========================================================================= */
+
+/* Fonts -------------------------------------------------------------------- */
+/* Helvetica is not free — we fall back to Inter Tight as the closest match. */
+/* EB Garamond is used once (Cover badge), loaded from Google Fonts.         */
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Inter+Tight:wght@300;400;500;700&display=swap");
+
+:root {
+  /* ── Color: core surfaces ──────────────────────────────────────────── */
+  --c-black:           #000000;
+  --c-white:           #FFFFFF;
+  --c-off-white:        #EDE8E2;   /* the brand neutral */
+  --c-off-white-muted:  rgba(237,232,226,0.5);   /* body copy on dark */
+  --c-off-white-faint:  rgba(237,232,226,0.2);   /* divider on dark */
+  --c-off-white-subtle: rgba(237,232,226,0.08);  /* card surface on dark */
+  --c-off-white-trace:  rgba(237,232,226,0.05);
+  --c-black-muted:     rgba(0,0,0,0.4);         /* body copy on light */
+  --c-black-faint:     rgba(0,0,0,0.2);         /* divider on light */
+  --c-black-trace:     rgba(0,0,0,0.05);
+
+  /* ── Color: semantic aliases ──────────────────────────────────────── */
+  --c-bg-dark:         var(--c-black);
+  --c-bg-light:        var(--c-off-white);
+  --c-fg-on-dark:      var(--c-off-white);
+  --c-fg-on-light:     var(--c-black);
+  --c-fg-muted-dark:   var(--c-off-white-muted);
+  --c-fg-muted-light:  var(--c-black-muted);
+  --c-stroke-dark:     var(--c-off-white-faint);
+  --c-stroke-light:    var(--c-black-faint);
+  --c-surface-card-dark: var(--c-off-white-subtle);   /* cards on black surface */
+
+  /* ── Color: category accents (pills only — never CTA fills) ───────── */
+  --c-accent-green:    #29360C;   /* Private Equity */
+  --c-accent-purple:   #4F182E;   /* Real Estate */
+  --c-accent-brown:    #4B1C00;   /* Investments */
+
+  /* ── Type: families ───────────────────────────────────────────────── */
+  --font-sans: "Helvetica Neue", "Helvetica", "Inter Tight", Arial, sans-serif;
+  --font-serif-display: "EB Garamond", "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ── Type: size scale (Figma tokens — desktop / mobile) ───────────── */
+  --type-xxl-desktop: 92px;     /* hero display */
+  --type-xxl-mobile:  48px;
+  --type-xl-desktop:  56px;     /* large section title */
+  --type-xl-mobile:   28px;
+  --type-l-desktop:   24px;     /* medium title / intro */
+  --type-l-mobile:    20px;
+  --type-m-desktop:   18px;     /* body */
+  --type-m-mobile:    18px;
+  --type-s-desktop:   16px;     /* details / label / button / form input */
+  --type-s-mobile:    14px;
+  --type-button-desktop: 16px;
+  --type-button-mobile:  14px;
+
+  /* Big number (Helvetica Light) — for counters */
+  --type-number-desktop: 64px;
+  --type-number-mobile:  48px;
+
+  /* Cover "Intern" badge + EB Garamond quote/testimonial */
+  --type-badge-serif: 32px;
+  --type-quote-desktop: 32px;
+  --type-quote-mobile:  20px;
+
+  /* ── Type: weights ────────────────────────────────────────────────── */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ── Type: line-height ────────────────────────────────────────────── */
+  --lh-tight: 1;        /* display titles */
+  --lh-snug:  1.1;      /* large mission title */
+  --lh-cozy:  1.3;      /* big number labels */
+  --lh-comfy: 1.5;      /* body / intro / details / label / button */
+
+  /* ── Type: tracking ───────────────────────────────────────────────── */
+  --tracking-0: 0;
+  --tracking-1: 1px;    /* eyebrows, pills, descriptions */
+
+  /* ── Spacing scale (Tokens table) ─────────────────────────────────── */
+  --space-xs:    4px;
+  --space-s:     8px;
+  --space-m:    24px;
+  --space-l:   120px;
+  --space-outer: 94px;     /* desktop page horizontal padding */
+  --space-super: 330px;    /* hero top-padding */
+  --space-mobile-outer: 24px;
+
+  /* ── Radii ────────────────────────────────────────────────────────── */
+  --radius-button: 4px;
+  --radius-pill: 24px;
+  --radius-capsule: 1000px;
+  --radius-none: 0;
+
+  /* ── Borders ──────────────────────────────────────────────────────── */
+  --border-hairline-light: 1px solid var(--c-stroke-light);
+  --border-hairline-dark:  1px solid var(--c-stroke-dark);
+  --border-cta-outline:    1px solid var(--c-black);
+
+  /* ── Effects: glass overlay (testimonial card on photography) ─────── */
+  --effect-blur:           blur(16px);
+  --c-surface-glass-dark:  rgba(0, 0, 0, 0.2);
+
+  /* ── Frames ───────────────────────────────────────────────────────── */
+  --frame-desktop: 1728px;
+  --frame-mobile:  393px;
+}
+
+/* =========================================================================
+   Semantic helper classes — use these as a one-liner.
+   ========================================================================= */
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--c-fg-on-light);
+  background: var(--c-bg-light);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.straco-h1,
+h1.straco {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-xxl-desktop);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-0);
+  margin: 0;
+}
+
+.straco-h2,
+h2.straco {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-xl-desktop);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+.straco-h3,
+h3.straco {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-l-desktop);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-1);
+  margin: 0;
+}
+
+.straco-intro {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-l-desktop);
+  line-height: var(--lh-comfy);
+  letter-spacing: var(--tracking-0);
+}
+
+.straco-body,
+p.straco {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-m-desktop);
+  line-height: var(--lh-comfy);
+  margin: 0;
+}
+
+.straco-details,
+.straco-label,
+small.straco {
+  font-family: var(--font-sans);
+  font-size: var(--type-s-desktop);
+  line-height: var(--lh-comfy);
+}
+
+.straco-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--type-s-desktop);
+  line-height: var(--lh-comfy);
+  letter-spacing: var(--tracking-1);
+}
+
+.straco-number {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-light);
+  font-size: var(--type-number-desktop);
+  line-height: var(--lh-tight);
+  letter-spacing: 0;
+}
+
+.straco-badge-serif {
+  font-family: var(--font-serif-display);
+  font-size: var(--type-badge-serif);
+  line-height: var(--lh-tight);
+}
+
+.straco-quote {
+  font-family: var(--font-serif-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-quote-desktop);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-1);
+}
+.straco-mobile .straco-quote { font-size: var(--type-quote-mobile); }
+
+.straco-glass {
+  backdrop-filter: var(--effect-blur);
+  -webkit-backdrop-filter: var(--effect-blur);
+  background: var(--c-surface-glass-dark);
+  border-radius: var(--radius-button);
+}
+
+/* Mobile responsive — opt in by wrapping in .straco-mobile */
+.straco-mobile .straco-h1 { font-size: var(--type-xxl-mobile); }
+.straco-mobile .straco-h2 { font-size: var(--type-xl-mobile); }
+.straco-mobile .straco-h3 { font-size: var(--type-l-mobile); }
+.straco-mobile .straco-intro { font-size: var(--type-m-mobile); }
+.straco-mobile .straco-number { font-size: var(--type-number-mobile); }
+
+/* =========================================================================
+   Surface helpers
+   ========================================================================= */
+.straco-surface-dark  { background: var(--c-bg-dark);  color: var(--c-fg-on-dark); }
+.straco-surface-light { background: var(--c-bg-light); color: var(--c-fg-on-light); }
+
+/* =========================================================================
+   Category pill (Private Equity / Real Estate / Investments)
+   ========================================================================= */
+.straco-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--type-s-desktop);
+  line-height: var(--lh-comfy);
+  letter-spacing: var(--tracking-1);
+  color: var(--c-off-white);
+}
+.straco-pill--private-equity { background: var(--c-accent-green); }
+.straco-pill--real-estate    { background: var(--c-accent-purple); }
+.straco-pill--investments    { background: var(--c-accent-brown); }
+
+/* =========================================================================
+   Button system — three variants, identical geometry
+   ========================================================================= */
+.straco-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-button);
+  font-family: var(--font-sans);
+  font-size: var(--type-button-desktop);
+  line-height: var(--lh-comfy);
+  letter-spacing: 0;
+  border: none;
+  cursor: pointer;
+  transition: opacity .25s ease;
+  text-decoration: none;
+}
+.straco-btn:hover  { opacity: .85; }
+.straco-btn:active { opacity: .55; }
+
+.straco-btn--white   { background: var(--c-off-white); color: var(--c-black); }
+.straco-btn--black   { background: var(--c-black);     color: var(--c-off-white); }
+.straco-btn--outline { background: var(--c-off-white); color: var(--c-black); border: var(--border-cta-outline); }
+
+.straco-btn .arrow {
+  width: 9px; height: 9px;
+  position: relative;
+  flex: 0 0 9px;
+}
+.straco-btn .arrow::before,
+.straco-btn .arrow::after {
+  content: ""; position: absolute; background: currentColor;
+}
+.straco-btn .arrow::before { left: 4px; top: 0; width: 1px; height: 9px; }
+.straco-btn .arrow::after  { left: 0; top: 4px; width: 9px; height: 1px; }
+
+/* Hover trick: arrow swaps to the *left* of the label */
+.straco-btn:hover .arrow { order: -1; }

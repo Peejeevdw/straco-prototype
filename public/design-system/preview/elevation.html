@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Elevation philosophy</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; font-family: var(--font-sans); }
+  .card { width: 700px; height: 200px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; }
+  .left { background: var(--c-off-white); padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+  .right{ background: var(--c-black); padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; color: var(--c-off-white); }
+  .h    { font-size: 12px; letter-spacing: 1px; color: var(--c-black-muted); margin-bottom: 8px; }
+  .right .h { color: var(--c-off-white-muted); }
+  .big  { font-size: 28px; line-height: 1.1; }
+  .note { font-size: 12px; line-height: 1.4; margin-top: 10px; opacity: .55; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <div class="h">SHADOWS</div>
+      <div class="big">None.</div>
+      <div class="note">Depth is signalled by adjacent surfaces, hairline dividers, and generous whitespace — never by drop-shadow.</div>
+    </div>
+    <div class="right">
+      <div class="h">DIVIDERS</div>
+      <div class="big">1px · 20% opacity</div>
+      <div class="note">Hairline strokes only. On dark: rgba(237,232,226,0.2). On light: rgba(0,0,0,0.2).</div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Muted & strokes</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; }
+  .card { width: 700px; height: 220px; box-sizing: border-box;
+          font-family: var(--font-sans); display: grid; grid-template-columns: 1fr 1fr; }
+  .pane { padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+  .pane.dark  { background: var(--c-bg-dark); color: var(--c-fg-on-dark); }
+  .pane.light { background: var(--c-bg-light); color: var(--c-fg-on-light); }
+  .row { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+  .chip { width: 36px; height: 36px; flex: 0 0 36px; }
+  .chip.outline-dark  { background: var(--c-off-white-muted); }
+  .chip.outline-faint { background: var(--c-off-white-faint); }
+  .chip.outline-light { background: var(--c-black-muted); }
+  .chip.outline-faintl{ background: var(--c-black-faint); }
+  .hex { font-family: var(--font-mono); font-size: 11px; opacity: .6; margin-top: 2px; display: block; }
+  .lab { font-size: 13px; }
+  .divider { height: 1px; width: 100%; margin-top: 4px; }
+  .divider.dark  { background: var(--c-off-white-faint); }
+  .divider.light { background: var(--c-black-faint); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="pane dark">
+      <div class="row"><div class="chip outline-dark"></div><div><span class="lab">Body muted</span><span class="hex">#EDE8E2 · 40%</span></div></div>
+      <div class="row"><div class="chip outline-faint"></div><div><span class="lab">Divider</span><span class="hex">#EDE8E2 · 20%</span></div></div>
+      <div class="divider dark"></div>
+    </div>
+    <div class="pane light">
+      <div class="row"><div class="chip outline-light"></div><div><span class="lab">Body muted</span><span class="hex">#000000 · 40%</span></div></div>
+      <div class="row"><div class="chip outline-faintl"></div><div><span class="lab">Divider</span><span class="hex">#000000 · 20%</span></div></div>
+      <div class="divider light"></div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Straco — Active partnerships for long-term growth</title>
+  <link rel="stylesheet" href="straco-design-system/project/colors_and_type.css" />
+  <style>
+    /* ── Fluid tokens (clamp) ─────────────────────────────────────────────
+       Scales linearly between viewport 393px (mobile) and 2560px (QHD).
+       Same slope as the Figma 393→1728 reference — values continue past
+       the 1728 frame up to 2560 before capping. Layout topology (column
+       counts, nav visibility) flips via media queries below; clamp only
+       handles size.
+       ───────────────────────────────────────────────────────────────────── */
+    :root {
+      /* Type scale — max values hit at viewport 2560px */
+      --fluid-xxl:    clamp(48px, calc(35px + 3.3vw),  120px);  /* 92 at 1728 */
+      --fluid-xl:     clamp(28px, calc(20px + 2.1vw),  74px);   /* 56 at 1728 */
+      --fluid-l:      clamp(20px, calc(19px + 0.3vw),  27px);   /* 24 at 1728 */
+      /* Body: locked at Figma-spec 18px from 393→1728, then scales 18→21
+         on viewports above the Figma frame. Below 1728, preferred value
+         is under the min, so clamp returns 18. */
+      --fluid-m:      clamp(18px, calc(11.8px + 0.36vw), 21px);
+      --fluid-s:      clamp(14px, calc(13.4px + 0.15vw), 17px); /* 16 at 1728 */
+      --fluid-number:    clamp(48px, calc(43px + 1.2vw),  74px); /* 64 at 1728 */
+      --fluid-card-body: clamp(16px, calc(15px + 0.3vw),  23px); /* 19 at 1728 */
+
+      /* Spacing — max values hit at viewport 2560px */
+      --fluid-outer:      clamp(24px,  calc(4px + 5.2vw),    138px); /* 94  at 1728 */
+      --fluid-hero-top:   clamp(120px, calc(79px + 10.5vw),  348px); /* 260 at 1728 */
+      --fluid-hero-bot:   clamp(80px,  calc(68px + 3.0vw),   145px); /* 120 at 1728 */
+      --fluid-super:      clamp(160px, calc(110px + 12.7vw), 435px); /* 330 at 1728 */
+      --fluid-l-vert:     clamp(80px,  calc(68px + 3.0vw),   145px); /* 120 at 1728 */
+      --fluid-footer-y:   clamp(48px,  calc(40px + 2.0vw),   91px);  /* 74  at 1728 */
+      --fluid-header-y:   clamp(24px,  calc(10px + 3.6vw),   102px); /* 72  at 1728 */
+      --fluid-footer-gap: clamp(100px, calc(76px + 6.0vw),   230px); /* 180 at 1728 */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--c-bg-dark); color: var(--c-fg-on-dark); }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    /* ── Reveal animation (page-load + on-scroll) ─────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+        transition:
+          opacity 700ms cubic-bezier(0.32, 0.72, 0, 1),
+          transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      /* Hairlines: draw in from the left */
+      .reveal-line {
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 900ms cubic-bezier(0.32, 0.72, 0, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      .reveal-line.is-in { transform: scaleX(1); }
+    }
+
+    /* ── Plus glyph (9×9) ─────────────────────────────────────────────── */
+    .plus {
+      position: relative;
+      width: 9px; height: 9px;
+      flex: 0 0 9px;
+    }
+    .plus::before,
+    .plus::after { content: ""; position: absolute; background: currentColor; }
+    .plus::before { left: 4px; top: 0; width: 1px; height: 9px; }
+    .plus::after  { left: 0; top: 4px; width: 9px; height: 1px; }
+
+    /* Larger plus for big numbers (≈11×11) */
+    .plus-lg {
+      position: relative;
+      width: 11px; height: 11px;
+      flex: 0 0 11px;
+    }
+    .plus-lg::before,
+    .plus-lg::after { content: ""; position: absolute; background: currentColor; }
+    .plus-lg::before { left: 5px; top: 0; width: 1px; height: 11px; }
+    .plus-lg::after  { left: 0; top: 5px; width: 11px; height: 1px; }
+
+    /* ── Header ───────────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--c-bg-dark);
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, calc(18px + 1.1vw), 62px);
+      padding: var(--fluid-header-y) var(--fluid-outer);
+    }
+    .site-header .logo { height: 48px; width: auto; flex: 0 0 auto; }
+    .site-header .divider {
+      flex: 0 0 auto;
+      width: clamp(48px, calc(32px + 2vw), 100px);
+      height: 1px;
+      background: var(--c-stroke-dark);
+    }
+    .site-header nav { flex: 1 1 auto; min-width: 0; }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: clamp(32px, calc(26px + 0.6vw), 48px);
+      margin: 0; padding: 0; list-style: none;
+    }
+    .nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--c-fg-on-dark);
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+    }
+    .nav-item .plus { transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--c-fg-on-dark);
+      transition: width 400ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .nav-item:hover::after { width: 100%; }
+    .nav-item:hover .plus { transform: rotate(45deg); }
+
+    /* ── Button (slide-swap signature) ────────────────────────────────── */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-button);
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      letter-spacing: 0;
+      border: none;
+      overflow: hidden;
+      transition: transform 120ms ease;
+    }
+    .btn:active { transform: scale(0.955); }
+    .btn--white { background: var(--c-off-white); color: var(--c-black); }
+    .btn--outline {
+      background: var(--c-off-white);
+      color: var(--c-black);
+      border: 1px solid var(--c-black);
+    }
+    .btn .label,
+    .btn .plus,
+    .btn .plus-incoming {
+      transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1), opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .btn .plus { transition-delay: 0ms; }
+    .btn .label { transition-delay: 75ms; }
+    .btn .plus-incoming {
+      position: absolute;
+      left: 16px; top: 50%;
+      transform: translate(-32px, -50%);
+      opacity: 0;
+      transition-delay: 0ms;
+    }
+    .btn:hover .plus { transform: translateX(32px); opacity: 0; }
+    .btn:hover .label { transform: translateX(20px); }
+    .btn:hover .plus-incoming { transform: translate(0, -50%); opacity: 1; }
+
+    /* ── Pill ─────────────────────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      color: var(--c-off-white);
+    }
+    .pill--private-equity { background: var(--c-accent-green); }
+    .pill--real-estate    { background: var(--c-accent-purple); }
+    .pill--investments    { background: var(--c-accent-brown); }
+
+    /* ── Hero ─────────────────────────────────────────────────────────── */
+    .hero {
+      background: var(--c-bg-dark);
+      color: var(--c-fg-on-dark);
+      padding: var(--fluid-hero-top) var(--fluid-outer) var(--fluid-hero-bot);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(64px, calc(48px + 2.9vw), 122px);
+    }
+    .hero__intro { display: flex; flex-direction: column; gap: 28px; max-width: 1279px; }
+    .hero__pill-row { display: flex; align-items: center; gap: 15px; padding: 4px 16px 4px 0; }
+    .hero__pill-row .divider { flex: 1 1 0; height: 1px; background: var(--c-stroke-dark); }
+    .hero__title {
+      font-size: var(--fluid-xxl);
+      line-height: var(--lh-tight);
+      font-weight: var(--weight-regular);
+      letter-spacing: 0;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .hero__lede {
+      font-size: var(--fluid-l);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      margin: 0;
+      max-width: 65ch;
+    }
+    .hero__columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(48px, calc(24px + 4.5vw), 200px);
+      padding-top: 48px;
+    }
+    .hero__col {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .t-m-title {
+      font-family: var(--font-sans);
+      font-weight: var(--weight-regular);
+      font-size: var(--fluid-l);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .hero__col-body {
+      font-size: var(--fluid-m);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* ── Numbers grid ─────────────────────────────────────────────────── */
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(24px, calc(15px + 2.9vw), 89px);
+      row-gap: 36px;
+    }
+    .number-row {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+    .number-row .counter {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .number-row .value {
+      font-family: var(--font-sans);
+      font-weight: var(--weight-light);
+      font-size: var(--fluid-number);
+      line-height: var(--lh-tight);
+      white-space: nowrap;
+    }
+    .number-row .label {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-cozy);
+      color: var(--c-fg-muted-dark);
+      letter-spacing: var(--tracking-1);
+      white-space: pre-line;
+    }
+
+    /* ── Cards section (dark) ─────────────────────────────────────────── */
+    .section-cards {
+      background: var(--c-bg-dark);
+      color: var(--c-fg-on-dark);
+      padding: var(--fluid-l-vert) var(--fluid-outer);
+      display: flex;
+      flex-direction: column;
+      gap: 45px;
+    }
+    .section__heading {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1100px;
+    }
+    .section__eyebrow {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      margin: 0;
+    }
+    .section__title {
+      font-size: var(--fluid-l);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-1);
+      text-transform: uppercase;
+      font-weight: var(--weight-regular);
+      margin: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+    .card {
+      background: var(--c-surface-card-dark);
+      border-radius: var(--radius-button);
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      transition:
+        background 400ms cubic-bezier(0.32, 0.72, 0, 1),
+        transform  500ms cubic-bezier(0.32, 0.72, 0, 1),
+        opacity    500ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .card:hover {
+      background: rgba(237, 232, 226, 0.12);
+      transform: translate3d(0, -6px, 0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card:hover { transform: none; }
+    }
+    .card__header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card__icon-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .card__icon {
+      width: 31px;
+      height: 31px;
+      color: var(--c-off-white);
+      flex: 0 0 31px;
+    }
+    .card__title {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: var(--weight-regular);
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--c-fg-on-dark);
+    }
+    .card__divider {
+      height: 1px;
+      width: 100%;
+      background: var(--c-stroke-dark);
+    }
+    .card__body {
+      font-size: var(--fluid-card-body);
+      line-height: 1.5;
+      color: var(--c-fg-on-dark);
+      margin: 0;
+    }
+    .card__body p { margin: 0; }
+    .card__body p + p { margin-top: 1.5em; }
+    .card__footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .card__footer-divider {
+      flex: 1 1 0;
+      height: 1px;
+      background: var(--c-stroke-dark);
+    }
+    .card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      position: relative;
+    }
+    .card__link .plus {
+      transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .card:hover .card__link .plus { transform: rotate(45deg); }
+
+    /* ── Mission (light) ──────────────────────────────────────────────── */
+    .mission {
+      background: var(--c-bg-light);
+      color: var(--c-fg-on-light);
+      padding: var(--fluid-super) var(--fluid-outer) var(--fluid-l-vert);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: clamp(32px, calc(20px + 2.9vw), 94px);
+    }
+    .mission__copy { max-width: 779px; display: flex; flex-direction: column; gap: 24px; }
+    .mission__eyebrow {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      margin: 0;
+    }
+    .mission__title {
+      font-size: var(--fluid-xl);
+      line-height: var(--lh-tight);
+      font-weight: var(--weight-regular);
+      margin: 4px 0 0;
+      text-transform: uppercase;
+    }
+    .mission__body {
+      font-size: var(--fluid-l);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-light);
+      margin: 0;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--c-bg-dark);
+      color: var(--c-fg-on-dark);
+      padding: var(--fluid-footer-y) var(--fluid-outer);
+      display: flex;
+      flex-direction: column;
+      gap: var(--fluid-footer-gap);
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1fr clamp(320px, calc(280px + 13vw), 613px);
+      gap: clamp(48px, calc(28px + 5.4vw), 166px);
+      align-items: start;
+    }
+    .footer__left { display: flex; flex-direction: column; gap: clamp(32px, calc(24px + 2.4vw), 86px); }
+    .footer__heading-block { display: flex; flex-direction: column; gap: 17px; }
+    .footer__eyebrow {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      margin: 0;
+    }
+    .footer__title {
+      font-size: var(--fluid-xl);
+      line-height: var(--lh-tight);
+      font-weight: var(--weight-regular);
+      margin: 0;
+      text-transform: uppercase;
+      max-width: 18ch;
+    }
+    .addresses {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, calc(20px + 5.4vw), 158px);
+      max-width: 678px;
+    }
+    .address {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .address__text {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      margin: 0;
+    }
+    .address__icon { width: 24px; height: 24px; }
+
+    .form {
+      padding-top: clamp(0px, calc(-30px + 7.8vw), 170px);
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .form > .btn { align-self: flex-start; }
+    .form__fields { display: flex; flex-direction: column; gap: 32px; }
+    .form__field {
+      position: relative;
+      padding-top: 26px;
+    }
+    .form__field label {
+      position: absolute;
+      left: 0;
+      top: 26px;
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-muted-dark);
+      pointer-events: none;
+      transform-origin: left top;
+      transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1),
+                  color 300ms ease;
+    }
+    .form__field input,
+    .form__field textarea {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--c-off-white);
+      padding: 0 0 6px;
+      font: inherit;
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      color: var(--c-fg-on-dark);
+      outline: none;
+      width: 100%;
+      display: block;
+    }
+    .form__field input::placeholder,
+    .form__field textarea::placeholder { color: transparent; }
+    .form__field textarea {
+      resize: vertical;
+      min-height: 1.6em;
+      line-height: var(--lh-comfy);
+      padding-bottom: 18px;
+    }
+    .form__field:focus-within label,
+    .form__field:has(input:not(:placeholder-shown)) label,
+    .form__field:has(textarea:not(:placeholder-shown)) label {
+      transform: translateY(-26px) scale(0.78);
+      color: var(--c-fg-muted-dark);
+    }
+
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, calc(18px + 1.1vw), 62px);
+    }
+    .footer__bottom .logo { height: 48px; width: auto; flex: 0 0 auto; }
+    .footer__bottom .divider {
+      flex: 1 1 0;
+      height: 1px;
+      background: var(--c-fg-muted-dark);
+    }
+    .footer__bottom a {
+      font-size: var(--fluid-s);
+      line-height: var(--lh-comfy);
+      position: relative;
+    }
+    .footer__bottom a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--c-fg-on-dark);
+      transition: width 400ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .footer__bottom a:hover::after { width: 100%; }
+
+    /* ── Layout topology (≤ 900px) ────────────────────────────────────────
+       Only column-count flips and visibility live here. All size and
+       spacing values scale fluidly via clamp() above — no per-breakpoint
+       overrides needed.
+       ───────────────────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .site-header { flex-wrap: wrap; }
+      .nav-list { display: none; }
+      .hero__columns { grid-template-columns: 1fr; padding-top: 24px; }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .card-grid { grid-template-columns: 1fr; gap: 24px; }
+      .card { padding: 32px 28px; gap: 24px; }
+      .mission { flex-direction: column; }
+      .footer__top { grid-template-columns: 1fr; }
+      .addresses { grid-template-columns: 1fr; }
+      .footer__bottom { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ───── Header ───── -->
+  <header class="site-header">
+    <a href="#" aria-label="Straco home">
+      <img class="logo" src="straco-design-system/project/assets/logo/straco-logo.svg" alt="Straco" />
+    </a>
+    <span class="divider" aria-hidden="true"></span>
+    <nav>
+      <ul class="nav-list">
+        <li><a class="nav-item" href="#"><span>Real Estate</span><span class="plus" aria-hidden="true"></span></a></li>
+        <li><a class="nav-item" href="#"><span>Private Equity</span><span class="plus" aria-hidden="true"></span></a></li>
+        <li><a class="nav-item" href="#"><span>Investments</span><span class="plus" aria-hidden="true"></span></a></li>
+        <li><a class="nav-item" href="#"><span>Team</span><span class="plus" aria-hidden="true"></span></a></li>
+        <li><a class="nav-item" href="#"><span>About Straco</span><span class="plus" aria-hidden="true"></span></a></li>
+        <li><a class="nav-item" href="#"><span>News &amp; Press</span><span class="plus" aria-hidden="true"></span></a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--white" href="#contact">
+      <span class="plus-incoming" aria-hidden="true"><span class="plus"></span></span>
+      <span class="label">Get in touch</span>
+      <span class="plus" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <!-- ───── Hero ───── -->
+  <section class="hero">
+    <div class="hero__intro">
+      <div class="hero__pill-row">
+        <span class="pill pill--private-equity reveal" style="--reveal-delay: 0ms;">Private equity</span>
+        <span class="divider reveal-line" style="--reveal-delay: 200ms;" aria-hidden="true"></span>
+      </div>
+      <h1 class="hero__title reveal" style="--reveal-delay: 120ms;">Active partnerships for long-term growth</h1>
+      <p class="hero__lede reveal" style="--reveal-delay: 260ms;">
+        Straco&rsquo;s private equity team partners with ambitious founders and management
+        to support sustainable value creation and long-term growth in European
+        businesses. We combine strategic insight with operational engagement to
+        accelerate development and deliver durable outcomes.
+      </p>
+    </div>
+
+    <div class="hero__columns">
+      <div class="hero__col reveal" style="--reveal-delay: 380ms;">
+        <h3 class="t-m-title">What we do</h3>
+        <p class="hero__col-body">
+          Straco&rsquo;s private equity team partners with ambitious founders and
+          management to support sustainable value creation and long-term growth
+          in European businesses. We combine strategic insight with operational
+          engagement to accelerate development and deliver durable outcomes.
+        </p>
+      </div>
+      <div class="hero__col reveal" style="--reveal-delay: 460ms;">
+        <h3 class="t-m-title">Investment focus</h3>
+        <p class="hero__col-body">
+          Straco&rsquo;s private equity team partners with ambitious founders and
+          management to support sustainable value creation and long-term growth
+          in European businesses. We combine strategic insight with operational
+          engagement to accelerate development and deliver durable outcomes.
+        </p>
+      </div>
+    </div>
+
+    <div class="numbers">
+      <div class="number-row reveal" style="--reveal-delay: 0ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">25</span>
+        </span>
+        <span class="label">Ongoing&#10;projects</span>
+      </div>
+      <div class="number-row reveal" style="--reveal-delay: 80ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">2.000</span>
+        </span>
+        <span class="label">Projects&#10;in development</span>
+      </div>
+      <div class="number-row reveal" style="--reveal-delay: 160ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">300.000</span>
+        </span>
+        <span class="label">m&sup2; in&#10;development</span>
+      </div>
+      <div class="number-row reveal" style="--reveal-delay: 240ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">1.000</span>
+        </span>
+        <span class="label">m&sup2; in&#10;development</span>
+      </div>
+      <div class="number-row reveal" style="--reveal-delay: 320ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">12.000</span>
+        </span>
+        <span class="label">m&sup2; in&#10;development</span>
+      </div>
+      <div class="number-row reveal" style="--reveal-delay: 400ms;">
+        <span class="counter">
+          <span class="plus-lg" aria-hidden="true"></span>
+          <span class="value">30</span>
+        </span>
+        <span class="label">Years of&#10;experience</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Cards section (dark) ───── -->
+  <section class="section-cards">
+    <header class="section__heading">
+      <p class="section__eyebrow reveal" style="--reveal-delay: 0ms;">Our service</p>
+      <h2 class="section__title reveal" style="--reveal-delay: 120ms;">
+        Our activities are organised around three complementary pillars.
+      </h2>
+    </header>
+
+    <div class="card-grid">
+
+      <!-- Real estate -->
+      <article class="card reveal" style="--reveal-delay: 280ms;">
+        <header class="card__header">
+          <div class="card__icon-row">
+            <svg class="card__icon" viewBox="0 0 31 31" fill="none" aria-hidden="true">
+              <circle cx="15.5" cy="15.5" r="14.875" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="7.5" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
+            </svg>
+            <h3 class="card__title">Real estate</h3>
+          </div>
+          <div class="card__divider" aria-hidden="true"></div>
+          <div class="card__body">
+            <p>
+              Projects across multiple European markets, from new build to
+              redevelopment. Our real estate book is patient capital &mdash; long
+              holds, controlled growth, partnerships with local operators.
+            </p>
+            <p>
+              Currently 300.000 m&sup2; in development.
+            </p>
+          </div>
+        </header>
+        <footer class="card__footer">
+          <span class="card__footer-divider" aria-hidden="true"></span>
+          <a class="card__link" href="#real-estate">
+            <span>Read more</span>
+            <span class="plus" aria-hidden="true"></span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Private equity -->
+      <article class="card reveal" style="--reveal-delay: 380ms;">
+        <header class="card__header">
+          <div class="card__icon-row">
+            <svg class="card__icon" viewBox="0 0 31 31" fill="none" aria-hidden="true">
+              <circle cx="15.5" cy="15.5" r="14.875" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="7.5" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
+            </svg>
+            <h3 class="card__title">Private equity</h3>
+          </div>
+          <div class="card__divider" aria-hidden="true"></div>
+          <div class="card__body">
+            <p>
+              Partnering with ambitious founders and management teams. We
+              combine strategic insight with operational engagement to support
+              sustainable value creation over the long term.
+            </p>
+            <p>
+              European businesses across stable sectors.
+            </p>
+          </div>
+        </header>
+        <footer class="card__footer">
+          <span class="card__footer-divider" aria-hidden="true"></span>
+          <a class="card__link" href="#private-equity">
+            <span>Read more</span>
+            <span class="plus" aria-hidden="true"></span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Investments -->
+      <article class="card reveal" style="--reveal-delay: 480ms;">
+        <header class="card__header">
+          <div class="card__icon-row">
+            <svg class="card__icon" viewBox="0 0 31 31" fill="none" aria-hidden="true">
+              <circle cx="15.5" cy="15.5" r="14.875" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="7.5" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/>
+            </svg>
+            <h3 class="card__title">Investments</h3>
+          </div>
+          <div class="card__divider" aria-hidden="true"></div>
+          <div class="card__body">
+            <p>
+              A selective book of entrepreneurial, hands-on and discreet
+              investments. We focus on quality businesses and durable
+              structures, not headline returns.
+            </p>
+            <p>
+              Built over thirty years of practice.
+            </p>
+          </div>
+        </header>
+        <footer class="card__footer">
+          <span class="card__footer-divider" aria-hidden="true"></span>
+          <a class="card__link" href="#investments">
+            <span>Read more</span>
+            <span class="plus" aria-hidden="true"></span>
+          </a>
+        </footer>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───── Mission (light) ───── -->
+  <section class="mission">
+    <div class="mission__copy">
+      <div class="reveal" style="--reveal-delay: 0ms;">
+        <p class="mission__eyebrow">Our mission</p>
+        <h2 class="mission__title">Straco is a privately owned family office with a long-term perspective.</h2>
+      </div>
+      <p class="mission__body reveal" style="--reveal-delay: 200ms;">
+        We invest across private equity, real estate and selected investments.
+        Our approach is entrepreneurial, hands-on and discreet, working closely
+        with founders and partners. We focus on building and supporting
+        businesses over time.
+      </p>
+    </div>
+    <a class="btn btn--outline reveal" style="--reveal-delay: 320ms;" href="#about">
+      <span class="plus-incoming" aria-hidden="true"><span class="plus"></span></span>
+      <span class="label">About Straco</span>
+      <span class="plus" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ───── Footer ───── -->
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__heading-block reveal" style="--reveal-delay: 0ms;">
+          <p class="footer__eyebrow">Contact us</p>
+          <h2 class="footer__title">Let&rsquo;s discover how we can help you</h2>
+        </div>
+
+        <div class="addresses">
+          <div class="address reveal" style="--reveal-delay: 200ms;">
+            <p class="address__text">
+              Rijvisschestraat 122<br />
+              B 9052 Ghent<br />
+              Belgium
+            </p>
+            <a href="https://maps.google.com/?q=Rijvisschestraat+122+9052+Ghent" target="_blank" rel="noopener" aria-label="Open Ghent office in maps">
+              <img class="address__icon" src="straco-design-system/project/assets/icons/explore.svg" alt="" />
+            </a>
+          </div>
+          <div class="address reveal" style="--reveal-delay: 280ms;">
+            <p class="address__text">
+              Apollolaan 151<br />
+              1077 AR Amsterdam<br />
+              The Netherlands
+            </p>
+            <a href="https://maps.google.com/?q=Apollolaan+151+1077+AR+Amsterdam" target="_blank" rel="noopener" aria-label="Open Amsterdam office in maps">
+              <img class="address__icon" src="straco-design-system/project/assets/icons/explore.svg" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" style="--reveal-delay: 160ms;" onsubmit="event.preventDefault();">
+        <div class="form__fields">
+          <div class="form__field">
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder=" " />
+            <label for="first-name">First name</label>
+          </div>
+          <div class="form__field">
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder=" " />
+            <label for="last-name">Last name</label>
+          </div>
+          <div class="form__field">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder=" " />
+            <label for="email">E-mailadres</label>
+          </div>
+          <div class="form__field">
+            <textarea id="message" name="message" rows="2" placeholder=" "></textarea>
+            <label for="message">Your message</label>
+          </div>
+        </div>
+        <button class="btn btn--white" type="submit">
+          <span class="plus-incoming" aria-hidden="true"><span class="plus"></span></span>
+          <span class="label">Submit</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="footer__bottom">
+      <img class="logo" src="straco-design-system/project/assets/logo/straco-logo.svg" alt="Straco" />
+      <span class="divider reveal-line" style="--reveal-delay: 100ms;" aria-hidden="true"></span>
+      <a href="#" class="reveal" style="--reveal-delay: 200ms;">Privacy policy</a>
+      <a href="#" class="reveal" style="--reveal-delay: 260ms;">Cookies</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealTargets = document.querySelectorAll('.reveal, .reveal-line');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealTargets.forEach(function (el) { el.classList.add('is-in'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+
+      revealTargets.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>

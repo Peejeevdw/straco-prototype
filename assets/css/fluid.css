@@ -1,0 +1,23 @@
+/* =========================================================================
+   STRACO — Fluid type and spacing tokens
+   Scales linearly between viewport 393px (Figma mobile) and 2560px (QHD).
+   Body locks at 18px through 1728 (Figma desktop), then 18 → 21 above.
+   ========================================================================= */
+:root {
+  --fluid-xxl:        clamp(48px, calc(35px + 3.3vw),  120px);
+  --fluid-xl:         clamp(28px, calc(20px + 2.1vw),  74px);
+  --fluid-l:          clamp(20px, calc(19px + 0.3vw),  27px);
+  --fluid-m:          clamp(18px, calc(11.8px + 0.36vw), 21px);
+  --fluid-s:          clamp(14px, calc(13.4px + 0.15vw), 17px);
+  --fluid-number:     clamp(48px, calc(43px + 1.2vw),  74px);
+  --fluid-card-body:  clamp(16px, calc(15px + 0.3vw),  23px);
+
+  --fluid-outer:      clamp(24px,  calc(4px + 5.2vw),    138px);
+  --fluid-hero-top:   clamp(120px, calc(79px + 10.5vw),  348px);
+  --fluid-hero-bot:   clamp(80px,  calc(68px + 3.0vw),   145px);
+  --fluid-super:      clamp(160px, calc(110px + 12.7vw), 435px);
+  --fluid-l-vert:     clamp(80px,  calc(68px + 3.0vw),   145px);
+  --fluid-footer-y:   clamp(48px,  calc(40px + 2.0vw),   91px);
+  --fluid-header-y:   clamp(24px,  calc(10px + 3.6vw),   102px);
+  --fluid-footer-gap: clamp(100px, calc(76px + 6.0vw),   230px);
+}

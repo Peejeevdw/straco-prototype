@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Form input</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; background: var(--c-bg-light); font-family: var(--font-sans); }
+  .card { width: 700px; height: 260px; box-sizing: border-box; padding: 28px 40px; display: grid;
+          grid-template-columns: 1fr 1fr; gap: 40px; }
+  .stack { display: flex; flex-direction: column; gap: 22px; }
+  .field { display: flex; flex-direction: column; gap: 12px; }
+  .field label { font-size: 16px; line-height: 1.5; color: var(--c-black-muted); }
+  .field .line { height: 1px; background: var(--c-black); width: 100%; }
+  .field.filled label { color: var(--c-black); }
+  .meta { font-size: 11px; letter-spacing: 1px; opacity: .55; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="stack">
+      <span class="meta">EMPTY</span>
+      <div class="field"><label>First name</label><div class="line"></div></div>
+      <div class="field"><label>E-mailadres</label><div class="line"></div></div>
+    </div>
+    <div class="stack">
+      <span class="meta">FILLED</span>
+      <div class="field filled"><label>Alex de Vries</label><div class="line"></div></div>
+      <div class="field filled"><label>alex@straco.example</label><div class="line"></div></div>
+    </div>
+  </div>
+</body></html>

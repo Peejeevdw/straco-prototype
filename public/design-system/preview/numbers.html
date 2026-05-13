@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Number block</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; background: var(--c-bg-dark); }
+  .card { width: 1728px; height: 240px; box-sizing: border-box;
+          background: var(--c-bg-dark); color: var(--c-fg-on-dark);
+          font-family: var(--font-sans); padding: 60px 94px;
+          display: flex; justify-content: space-between; align-items: center; }
+  .stat { display: flex; align-items: center; gap: 17px; }
+  .num  { font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: 0; }
+  .label{ font-size: 16px; line-height: 1.3; letter-spacing: 1px; color: var(--c-off-white-muted); max-width: 90px; }
+  .plus { width: 11px; height: 11px; align-self: flex-end; margin-bottom: 6px; }
+  .plus svg { width: 100%; height: 100%; color: var(--c-fg-on-dark); display: block; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="stat">
+      <div class="plus"><img src="../assets/icons/plus-large.svg" alt=""/></div>
+      <div class="num">2.000</div>
+      <div class="label">Projects in development</div>
+    </div>
+    <div class="stat">
+      <div class="plus"><img src="../assets/icons/plus-large.svg" alt=""/></div>
+      <div class="num">300.000</div>
+      <div class="label">m² in development</div>
+    </div>
+    <div class="stat">
+      <div class="plus"><img src="../assets/icons/plus-large.svg" alt=""/></div>
+      <div class="num">1.000</div>
+      <div class="label">m² delivered</div>
+    </div>
+    <div class="stat">
+      <div class="plus"><img src="../assets/icons/plus-large.svg" alt=""/></div>
+      <div class="num">12.000</div>
+      <div class="label">m² in development</div>
+    </div>
+    <div class="stat">
+      <div class="num">30</div>
+      <div class="label">years of experience</div>
+    </div>
+  </div>
+</body></html>

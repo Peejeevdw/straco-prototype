@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Straco — Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; }
+  .card { width: 700px; height: 280px; box-sizing: border-box;
+          display: grid; grid-template-columns: 1fr 1fr 1fr;
+          font-family: var(--font-sans); }
+  .col { padding: 24px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .col h { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .55; }
+  .col.dark    { background: var(--c-bg-dark);  color: var(--c-fg-on-dark); }
+  .col.light,
+  .col.outline { background: var(--c-bg-light); color: var(--c-fg-on-light); }
+  .lab { font-size: 11px; letter-spacing: 1px; opacity: .55; margin-top: auto; }
+
+  /* ── Slide-swap button (no React needed for the preview card) ─────── */
+  .ss-btn {
+    --ease-expo: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-tap:  cubic-bezier(0.4, 0, 0.2, 1);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    height: 40px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    transition: transform .15s var(--ease-tap);
+  }
+  .ss-btn:active { transform: scale(0.955); }
+
+  .ss-btn--white   { background: var(--c-off-white); color: var(--c-black); }
+  .ss-btn--black   { background: var(--c-black);     color: var(--c-off-white); }
+  .ss-btn--outline { background: var(--c-off-white); color: var(--c-black); border: 1px solid var(--c-black); }
+
+  .ss-btn .plus {
+    position: relative;
+    width: 9px; height: 9px;
+    flex: 0 0 9px;
+    transition: transform .5s var(--ease-expo) 0s, opacity .15s ease-out;
+  }
+  .ss-btn .plus::before,
+  .ss-btn .plus::after {
+    content: ""; position: absolute; background: currentColor;
+  }
+  .ss-btn .plus::before { left: 4px; top: 0; width: 1px; height: 9px; }
+  .ss-btn .plus::after  { left: 0; top: 4px; width: 9px; height: 1px; }
+
+  .ss-btn .plus--in {
+    position: absolute; left: 16px;
+    transform: translateX(-24px); opacity: 0;
+  }
+  .ss-btn .label {
+    position: relative;
+    white-space: nowrap;
+    transition: transform .5s var(--ease-expo) 0s;
+  }
+
+  .ss-btn:hover .plus--in   { transform: translateX(0);   opacity: 1; transition-delay: .075s; }
+  .ss-btn:hover .label      { transform: translateX(20px);            transition-delay: .075s; }
+  .ss-btn:hover .plus--out  { transform: translateX(24px); opacity: 0; transition-delay: .05s, .075s; }
+
+  /* Force the "after hover" snapshot for the second row */
+  .ss-row.hovered .plus--in  { transform: translateX(0);   opacity: 1; }
+  .ss-row.hovered .label     { transform: translateX(20px); }
+  .ss-row.hovered .plus--out { transform: translateX(24px); opacity: 0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="col dark">
+      <h>WHITE · ON DARK</h>
+      <div class="ss-row">
+        <button class="ss-btn ss-btn--white">
+          <span class="plus plus--in"></span>
+          <span class="label">Get in touch</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <div class="ss-row hovered">
+        <button class="ss-btn ss-btn--white">
+          <span class="plus plus--in"></span>
+          <span class="label">Get in touch</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <span class="lab">DEFAULT / HOVER</span>
+    </div>
+
+    <div class="col light">
+      <h>BLACK</h>
+      <div class="ss-row">
+        <button class="ss-btn ss-btn--black">
+          <span class="plus plus--in"></span>
+          <span class="label">Submit</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <div class="ss-row hovered">
+        <button class="ss-btn ss-btn--black">
+          <span class="plus plus--in"></span>
+          <span class="label">Submit</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <span class="lab">DEFAULT / HOVER</span>
+    </div>
+
+    <div class="col outline">
+      <h>OUTLINE</h>
+      <div class="ss-row">
+        <button class="ss-btn ss-btn--outline">
+          <span class="plus plus--in"></span>
+          <span class="label">About Straco</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <div class="ss-row hovered">
+        <button class="ss-btn ss-btn--outline">
+          <span class="plus plus--in"></span>
+          <span class="label">About Straco</span>
+          <span class="plus plus--out"></span>
+        </button>
+      </div>
+      <span class="lab">DEFAULT / HOVER</span>
+    </div>
+  </div>
+</body></html>
