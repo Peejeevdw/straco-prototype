@@ -40,7 +40,7 @@ const offices = [
               rel="noopener"
               :aria-label="office.mapsLabel"
             >
-              <img class="address__icon" src="/icons/explore.svg" alt="" />
+              <img class="address__icon" :src="useAsset('/icons/explore.svg')" alt="" />
             </a>
           </div>
         </div>
@@ -50,7 +50,7 @@ const offices = [
     </div>
 
     <div class="footer__bottom">
-      <img class="logo" src="/logo/straco-logo.svg" alt="Straco" />
+      <img class="logo" :src="useAsset('/logo/straco-logo.svg')" alt="Straco" />
       <span class="divider reveal-line" style="--reveal-delay: 100ms" aria-hidden="true" />
       <a href="#" class="reveal" style="--reveal-delay: 200ms">Privacy policy</a>
       <a href="#" class="reveal" style="--reveal-delay: 260ms">Cookies</a>

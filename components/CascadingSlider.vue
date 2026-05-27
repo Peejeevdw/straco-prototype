@@ -354,7 +354,7 @@ function initCascadingSlider(wrapper: HTMLElement, pill: HTMLElement | null) {
             <div class="cascading-slider__item-inner">
               <div class="cascading-slider__item-bg">
                 <img
-                  :src="slide.image"
+                  :src="useAsset(slide.image)"
                   :alt="slide.alt || ''"
                   :loading="i === 0 ? 'eager' : 'lazy'"
                   draggable="false"

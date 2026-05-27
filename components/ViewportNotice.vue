@@ -7,7 +7,7 @@
 <template>
   <div class="viewport-notice" role="alert">
     <div class="viewport-notice__inner">
-      <img class="viewport-notice__logo" src="/logo/straco-logo.svg" alt="Straco" />
+      <img class="viewport-notice__logo" :src="useAsset('/logo/straco-logo.svg')" alt="Straco" />
       <div class="viewport-notice__copy">
         <p class="viewport-notice__title">Best viewed on a larger screen</p>
         <p class="viewport-notice__body">

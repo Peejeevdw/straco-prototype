@@ -36,7 +36,7 @@ onMounted(() => {
 <template>
   <header ref="header" class="site-header">
     <NuxtLink to="/" aria-label="Straco home">
-      <img class="logo" src="/logo/straco-logo.svg" alt="Straco" />
+      <img class="logo" :src="useAsset('/logo/straco-logo.svg')" alt="Straco" />
     </NuxtLink>
     <span class="divider" aria-hidden="true" />
     <nav>
