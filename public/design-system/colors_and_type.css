@@ -16,8 +16,9 @@
   --c-off-white:        #EDE8E2;   /* the brand neutral */
   --c-off-white-muted:  rgba(237,232,226,0.5);   /* body copy on dark */
   --c-off-white-faint:  rgba(237,232,226,0.2);   /* divider on dark */
-  --c-off-white-subtle: rgba(237,232,226,0.08);  /* card surface on dark */
+  --c-off-white-subtle: rgba(237,232,226,0.08);  /* legacy card surface on dark */
   --c-off-white-trace:  rgba(237,232,226,0.05);
+  --c-white-subtle:    rgba(255,255,255,0.06);  /* #ffffff0f — pillar card surface on dark */
   --c-black-muted:     rgba(0,0,0,0.4);         /* body copy on light */
   --c-black-faint:     rgba(0,0,0,0.2);         /* divider on light */
   --c-black-trace:     rgba(0,0,0,0.05);
@@ -31,7 +32,7 @@
   --c-fg-muted-light:  var(--c-black-muted);
   --c-stroke-dark:     var(--c-off-white-faint);
   --c-stroke-light:    var(--c-black-faint);
-  --c-surface-card-dark: var(--c-off-white-subtle);   /* cards on black surface */
+  --c-surface-card-dark: var(--c-white-subtle);       /* pillar cards on black surface (#ffffff0f) */
 
   /* ── Color: category accents (pills only — never CTA fills) ───────── */
   --c-accent-green:    #29360C;   /* Private Equity */

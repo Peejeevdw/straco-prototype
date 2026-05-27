@@ -11,10 +11,8 @@ defineProps<{
 <template>
   <section class="mission">
     <div class="mission__copy">
-      <div class="reveal" style="--reveal-delay: 0ms">
-        <p v-if="eyebrow" class="mission__eyebrow">{{ eyebrow }}</p>
-        <h2 class="mission__title">{{ title }}</h2>
-      </div>
+      <p v-if="eyebrow" class="mission__eyebrow reveal-wipe" style="--reveal-delay: 0ms">{{ eyebrow }}</p>
+      <h2 class="mission__title split-lines">{{ title }}</h2>
       <p class="mission__body reveal" style="--reveal-delay: 200ms">{{ body }}</p>
     </div>
     <Btn

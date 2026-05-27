@@ -10,3 +10,6 @@ dist
 *.log
 .cache
 .vite
+
+# Local reference material — not part of the deployed prototype
+_legacy

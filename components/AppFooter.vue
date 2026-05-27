@@ -17,9 +17,9 @@ const offices = [
   <footer id="contact" class="site-footer">
     <div class="footer__top">
       <div class="footer__left">
-        <div class="footer__heading-block reveal" style="--reveal-delay: 0ms">
-          <p class="footer__eyebrow">Contact us</p>
-          <h2 class="footer__title">Let&rsquo;s discover how we can help you</h2>
+        <div class="footer__heading-block">
+          <p class="footer__eyebrow reveal-wipe" style="--reveal-delay: 0ms">Contact us</p>
+          <h2 class="footer__title split-lines" data-split-delay="0.1">Let&rsquo;s discover how we can help you</h2>
         </div>
 
         <div class="addresses">

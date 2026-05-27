@@ -104,28 +104,51 @@
     height: 1px;
   }
 
-  /* Reveal-on-scroll — applied by useReveal composable */
+  /* Reveal-on-scroll — applied by reveal.client plugin.
+     Progressive enhancement: elements are visible by default. The plugin
+     adds `.is-pre` to snap them to the hidden state (no transition), then
+     adds `.is-in` which animates them back in. If JS fails, content is
+     still readable — no flash of empty page. */
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
+    .reveal.is-pre {
       opacity: 0;
       transform: translate3d(0, 20px, 0);
+    }
+    .reveal.is-pre.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
       transition:
         opacity 700ms var(--ease-expo),
         transform 700ms var(--ease-expo);
       transition-delay: var(--reveal-delay, 0ms);
     }
-    .reveal.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-    .reveal-line {
-      transform-origin: left center;
+    .reveal-line.is-pre {
       transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .reveal-line.is-pre.is-in {
+      transform: scaleX(1);
       transition: transform 900ms var(--ease-expo);
       transition-delay: var(--reveal-delay, 0ms);
     }
-    .reveal-line.is-in {
-      transform: scaleX(1);
+    /* Wipe-from-left style reveal — used for eyebrow / label-style text. */
+    .reveal-wipe.is-pre {
+      opacity: 0;
+      transform: translate3d(-16px, 0, 0);
+    }
+    .reveal-wipe.is-pre.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 700ms var(--ease-expo),
+        transform 800ms var(--ease-expo);
+      transition-delay: var(--reveal-delay, 0ms);
     }
   }
+
+  /* SplitText line-stagger reveal — applied by split-text.client plugin.
+     Same progressive-enhancement contract: .split-lines is fully visible
+     until the plugin tags it .is-pre-split (right before the animation). */
+  .split-lines.is-pre-split { visibility: hidden; }
+  .split-lines.is-split { visibility: visible; }
 }

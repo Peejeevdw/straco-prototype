@@ -25,7 +25,7 @@ defineProps<{
         <Pill :kind="pillKind" class="reveal" style="--reveal-delay: 0ms">{{ pillLabel }}</Pill>
         <span class="divider reveal-line" style="--reveal-delay: 200ms" aria-hidden="true" />
       </div>
-      <h1 class="hero__title reveal" style="--reveal-delay: 120ms">{{ title }}</h1>
+      <h1 class="hero__title split-lines" data-split-delay="0.12">{{ title }}</h1>
       <p class="hero__lede reveal" style="--reveal-delay: 260ms">{{ lede }}</p>
     </div>
 
@@ -33,11 +33,16 @@ defineProps<{
       <div
         v-for="(col, i) in columns"
         :key="i"
-        class="hero__col reveal"
-        :style="`--reveal-delay: ${380 + i * 80}ms`"
+        class="hero__col"
       >
-        <h3 class="t-m-title">{{ col.eyebrow }}</h3>
-        <p class="hero__col-body">{{ col.body }}</p>
+        <h3
+          class="t-m-title reveal-wipe"
+          :style="`--reveal-delay: ${380 + i * 80}ms`"
+        >{{ col.eyebrow }}</h3>
+        <p
+          class="hero__col-body reveal"
+          :style="`--reveal-delay: ${500 + i * 80}ms`"
+        >{{ col.body }}</p>
       </div>
     </div>
 

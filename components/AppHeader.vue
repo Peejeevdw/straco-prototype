@@ -1,16 +1,40 @@
 <script setup lang="ts">
+import gsap from 'gsap'
+
 const nav = [
   { label: 'Real Estate', href: '#' },
-  { label: 'Private Equity', href: '#' },
+  { label: 'Private Equity', to: '/private-equity' },
   { label: 'Investments', href: '#' },
   { label: 'Team', href: '#' },
-  { label: 'About Straco', to: '/about' },
+  { label: 'About Straco', to: '/' },
   { label: 'News & Press', href: '#' },
 ]
+
+const header = ref<HTMLElement | null>(null)
+const introPlayed = useState('app-header-intro-played', () => false)
+
+onMounted(() => {
+  if (!header.value) return
+  if (introPlayed.value) return
+  introPlayed.value = true
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReduced) return
+  gsap.fromTo(
+    header.value,
+    { yPercent: -100, opacity: 0 },
+    {
+      yPercent: 0,
+      opacity: 1,
+      duration: 1.1,
+      delay: 0.15,
+      ease: 'brand-expo',
+    }
+  )
+})
 </script>
 
 <template>
-  <header class="site-header">
+  <header ref="header" class="site-header">
     <NuxtLink to="/" aria-label="Straco home">
       <img class="logo" src="/logo/straco-logo.svg" alt="Straco" />
     </NuxtLink>
@@ -43,16 +67,16 @@ const nav = [
 }
 .logo { height: 48px; width: auto; flex: 0 0 auto; }
 .divider {
-  flex: 0 0 auto;
-  width: clamp(48px, calc(32px + 2vw), 100px);
+  flex: 1 1 0;
+  min-width: 48px;
   height: 1px;
   background: var(--c-stroke-dark);
 }
-nav { flex: 1 1 auto; min-width: 0; }
+nav { flex: 0 0 auto; min-width: 0; }
 .nav-list {
   display: flex;
   align-items: center;
-  gap: clamp(32px, calc(26px + 0.6vw), 48px);
+  gap: clamp(24px, calc(20px + 0.6vw), 48px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,7 +90,7 @@ nav { flex: 1 1 auto; min-width: 0; }
   font-size: var(--fluid-s);
   line-height: var(--lh-comfy);
 }
-.nav-item :deep(.plus) {
+.nav-item :deep(.plus)::before {
   transition: transform 300ms var(--ease-expo);
 }
 .nav-item::after {
@@ -80,7 +104,7 @@ nav { flex: 1 1 auto; min-width: 0; }
   transition: width 400ms var(--ease-expo);
 }
 .nav-item:hover::after { width: 100%; }
-.nav-item:hover :deep(.plus) { transform: rotate(45deg); }
+.nav-item:hover :deep(.plus)::before { transform: rotate(90deg); }
 
 @media (max-width: 900px) {
   .site-header { flex-wrap: wrap; }

@@ -95,6 +95,7 @@ The Figma's `Styleguide` page contains three sub-sections we treat as canonical:
 | `--c-fg-muted-dark` | `rgba(0,0,0,0.4)` | Body copy / secondary text on light |
 | `--c-stroke-on-dark` | `rgba(237,232,226,0.2)` | Hairline dividers on dark |
 | `--c-stroke-on-light` | `rgba(0,0,0,0.2)` | Hairline dividers on light |
+| `--c-surface-card-dark` | `#ffffff0f` (`rgba(255,255,255,0.06)`) | Pillar / category card surface on dark (Real Estate, Private Equity, Investments) |
 | `--c-accent-green` | `#29360C` | "Private Equity" pill, dark forest green |
 | `--c-accent-purple` | `#4F182E` | "Real Estate" pill, deep mulberry |
 | `--c-accent-brown` | `#4B1C00` | "Investments" pill, deep umber |
@@ -154,7 +155,7 @@ The "Super" spacing is the system's signature: hero/text sections sit `330px` fr
 
 **Layout rules.** Desktop max-width `1728px` content frame, `94px` horizontal page padding, `74px` top/bottom for sections — except hero, which uses `260–330px` top padding. Mobile breakpoint `393px` wide, `24px` horizontal padding.
 
-**Transparency & blur.** Transparency is used for **text muting** (40% opacity), **card surfaces** on dark (8% opacity), and **divider strokes** (20% opacity). Backdrop blur is allowed in one specific pattern: a **glass overlay card** sitting on top of photography or video, using `backdrop-filter: blur(16px)` with `rgba(0,0,0,0.2)` fill — used for testimonial captions over team / portrait imagery in the hero slider. Do not use blur on flat colour surfaces or as a decorative wash.
+**Transparency & blur.** Transparency is used for **text muting** (40% opacity), **pillar card surfaces** on dark (6% pure white — `#ffffff0f`), and **divider strokes** (20% opacity). Backdrop blur is allowed in one specific pattern: a **glass overlay card** sitting on top of photography or video, using `backdrop-filter: blur(16px)` with `rgba(0,0,0,0.2)` fill — used for testimonial captions over team / portrait imagery in the hero slider. Do not use blur on flat colour surfaces or as a decorative wash.
 
 **Imagery treatment.** *Unconfirmed* — Figma uses solid placeholders, not photography. Recommended treatment: warm, slightly desaturated, no heavy grain, no colour pop, photographer's gaze on architecture or landscape over portrait.
 

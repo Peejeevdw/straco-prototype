@@ -15,8 +15,8 @@ defineProps<{
 <template>
   <section class="section-cards">
     <header class="section__heading">
-      <p v-if="eyebrow" class="section__eyebrow reveal" style="--reveal-delay: 0ms">{{ eyebrow }}</p>
-      <h2 class="section__title reveal" style="--reveal-delay: 120ms">{{ title }}</h2>
+      <p v-if="eyebrow" class="section__eyebrow reveal-wipe" style="--reveal-delay: 0ms">{{ eyebrow }}</p>
+      <h2 class="section__title split-lines" data-split-delay="0.12">{{ title }}</h2>
     </header>
 
     <div class="card-grid">
@@ -87,17 +87,15 @@ defineProps<{
 }
 .card {
   background: var(--c-surface-card-dark);
+  color: var(--c-fg-muted-dark);
   border-radius: var(--radius-button);
   padding: 48px 44px;
   display: flex;
   flex-direction: column;
   gap: 32px;
-  transition:
-    background 400ms var(--ease-expo),
-    transform 500ms var(--ease-expo);
+  transition: transform 500ms var(--ease-expo);
 }
 .card:hover {
-  background: rgba(237, 232, 226, 0.12);
   transform: translate3d(0, -6px, 0);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -113,13 +111,11 @@ defineProps<{
   font-weight: var(--weight-regular);
   text-transform: uppercase;
   margin: 0;
-  color: var(--c-fg-on-dark);
 }
 .card__divider { height: 1px; width: 100%; background: var(--c-stroke-dark); }
 .card__body {
   font-size: var(--fluid-card-body);
   line-height: 1.5;
-  color: var(--c-fg-on-dark);
   margin: 0;
 }
 .card__body p { margin: 0; }
@@ -143,10 +139,10 @@ defineProps<{
   line-height: var(--lh-comfy);
   position: relative;
 }
-.card__link :deep(.plus) {
+.card__link :deep(.plus)::before {
   transition: transform 400ms var(--ease-expo);
 }
-.card:hover .card__link :deep(.plus) { transform: rotate(45deg); }
+.card:hover .card__link :deep(.plus)::before { transform: rotate(90deg); }
 
 @media (max-width: 900px) {
   .card-grid { grid-template-columns: 1fr; gap: 24px; }
