@@ -15,6 +15,8 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ],
       link: [
+        // Adobe Typekit — the real Helvetica Neue LT Pro (primary sans)
+        { rel: 'stylesheet', href: 'https://use.typekit.net/faj8ccr.css' },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Inter+Tight:wght@300;400;500;700&display=swap',
